@@ -1,0 +1,64 @@
+---
+title: 'Save your process as a reusable skill'
+titleStep: 'Reusable skill'
+description: 'Turn everything you learned into a skill, so your next video is one short command.'
+order: 12
+prevStep: '11-hyperframes'
+nextStep: '13-limits'
+---
+
+You now have valuable knowledge: the rules, the render process, the brief template, and the review loop. The last step is to **save it** so you never have to explain it again.
+
+## 1. What is a skill?
+
+A skill is a saved recipe for Claude. Claude only reads its short description at first. When your request matches, it loads the full recipe. That keeps normal sessions light.
+
+The reference article recommends exactly this: wrap your pipeline in a skill, so the next video is one command.
+
+## 2. Ask Claude to create it
+
+```text
+Create a skill named motion-reel for this project. It should make a short
+code-rendered motion video from a website address or a brief. Include:
+1. If I give a website, read it and collect the product name, one-line promise,
+   brand colors, and three key features.
+2. Fill in a short brief from our brief.md template.
+3. Propose a storyboard and wait for my approval.
+4. Build the animation following the rules in CLAUDE.md.
+5. Render it, then run our review loop for at most two rounds.
+6. Add sound, and give me the final MP4 and the list of what to improve next.
+If I do not say the length or format, use 15 seconds, vertical, 30 frames per second.
+Copy into the skill any files it needs, such as the render program and the brief template.
+```
+
+Claude will create the skill inside your project and tell you where it is.
+
+## 3. Use it
+
+Start a **new session** in the same folder so Claude loads the skill. Then, in the prompt box, type `/` and look for **motion-reel** in the list. Use it like this:
+
+```text
+/motion-reel for https://example.com, 20 seconds, vertical
+```
+
+Claude reads the page, drafts a brief, proposes a storyboard, builds, reviews itself, adds sound, and gives you an MP4.
+
+## 4. Keep improving it
+
+Every time something goes wrong, ask:
+
+```text
+Which rule would have prevented that problem? Add it to CLAUDE.md or to the motion-reel skill.
+```
+
+After ten videos you will have a very good rulebook, and it came from your own mistakes.
+
+| Where a rule belongs | Example |
+|----------------------|---------|
+| **CLAUDE.md** | Applies to every project: video size, the "frame depends only on time" rule |
+| **The skill** | Applies to this kind of video: how to read a website, how many review rounds |
+| **The brief** | Applies to this one video: colors, moments, tone |
+
+## Your turn
+
+Run the skill on a real website. Note the first thing that goes wrong, and fix it in the skill, not in the video.

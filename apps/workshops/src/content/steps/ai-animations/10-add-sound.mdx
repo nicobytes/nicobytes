@@ -1,0 +1,73 @@
+---
+title: 'Add sound'
+titleStep: 'Add sound'
+description: 'Ask Claude to create simple sound effects with code, timed exactly to what happens on screen, and add them to your video.'
+order: 10
+prevStep: '09-review-loop'
+nextStep: '11-hyperframes'
+---
+
+A silent video feels unfinished. The good news: sound follows the same idea as the picture. If the animation knows **when** things happen, Claude can create sounds for exactly those moments, so picture and sound never drift apart.
+
+## 1. Sounds made from code
+
+Claude does not need a sound library. It can create simple sounds with math:
+
+| Sound | How it is made |
+|-------|----------------|
+| A soft **tick** or click | A short tone that fades out in a split second |
+| A **whoosh** | Noise that swells and fades, like air moving |
+
+Because the sounds are calculated, they are the same on every render, and they match the exact times of your animation.
+
+## 2. Ask Claude to add sound
+
+```text
+Add sound to the video. Keep it simple:
+- A soft tick every time a title word lands on screen
+- One gentle whoosh at the start
+Make the animation list the exact times of those moments, and generate the audio
+from that list, so sound and picture always match. Mix the audio into the video
+and save it as out/video-with-sound.mp4. Then open it.
+```
+
+## 3. Listen to the result
+
+Here is the same title card with its four ticks. Unmute the player to hear them:
+
+<video
+  controls
+  muted
+  loop
+  playsinline
+  width="270"
+  style={{ borderRadius: '0.75rem', margin: '1.5rem auto', display: 'block' }}
+>
+  <source src="/images/ai-animations/title-card.mp4" type="video/mp4" />
+</video>
+
+> **The player starts muted.** Click the speaker icon to hear the ticks.
+
+## 4. Tune the sound like a designer
+
+| You say | What changes |
+|---------|--------------|
+| "The ticks are too sharp" | Softer, rounder sounds |
+| "Too loud" | Lower volume |
+| "I want the whoosh earlier" | The whoosh starts before the movement |
+| "Higher pitch as we go" | Each tick rises in pitch |
+
+## 5. Use real music (optional)
+
+If you have a music track, put it in your folder and ask:
+
+```text
+I added music.mp3 to this folder. Find the beats in the music and line up the
+scene changes with them. Then use the music instead of the tick sounds.
+```
+
+> **Check the license** of any music you use before you publish a video.
+
+## Your turn
+
+Add a whoosh to every scene change in your launch video, and one rising tick for the call to action. Three or four sounds used well beat ten sounds used once.

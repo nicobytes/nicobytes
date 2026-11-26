@@ -1,0 +1,88 @@
+---
+title: 'A ready-made toolkit: HyperFrames'
+titleStep: 'HyperFrames'
+description: 'Try HyperFrames, an open-source toolkit that turns HTML into video and comes with ready-made skills and components for Claude Code.'
+order: 11
+prevStep: '10-add-sound'
+nextStep: '12-reusable-skill'
+---
+
+import Tweet from '../../../components/Tweet.astro';
+
+So far Claude built the pipeline from scratch with you. That is great for understanding it. There is also a ready-made toolkit that does the same job faster: [HyperFrames](https://github.com/heygen-com/hyperframes). Its tagline is *"Write HTML. Render video. Built for agents."*
+
+People already pair it with Claude Code:
+
+<Tweet
+  user="thegreatest_sv"
+  id="2112609040962359354"
+  text="HyperFrames, HeyGen's tool that turns HTML into finished video."
+/>
+
+## 1. What you get
+
+| What you did by hand | What HyperFrames adds |
+|----------------------|-----------------------|
+| Rules file | Skills that teach Claude how to build videos with it |
+| Your own render program | Built-in preview and render commands |
+| Transitions you described | About 450 ready-made blocks: transitions, charts, titles, captions |
+| Sound made with code | A skill for music, effects, and voiceover |
+
+## 2. Ask Claude to install it
+
+You do not have to type any commands. Paste:
+
+```text
+Install HyperFrames for Claude Code by following the Quick Start for AI coding
+agents in the README at https://github.com/heygen-com/hyperframes. Tell me what
+you installed in simple words, and tell me if I need to restart the session.
+```
+
+> **Why ask Claude to read the README?** HyperFrames changes quickly. The README always has the current instructions, and Claude reads them for you.
+
+If Claude says you need to start a new session so the new skills load, do that, and select your **launch-video** folder again.
+
+This is how others describe getting started:
+
+<Tweet
+  user="aitrendz_xyz"
+  id="2115119871239553062"
+  text="Step 1: Open Claude Code. Step 2: Paste this prompt to set everything up."
+/>
+
+## 3. Make the same animation with it
+
+```text
+Using HyperFrames, recreate my 5-second title card: "Ship faster with code."
+with a lime accent on a dark background, a staggered word entrance, a subtitle
+that fades in, and soft ticks. Render it and open the video.
+```
+
+## 4. Add a ready-made block
+
+Instead of describing a transition from scratch, ask for one from the catalog:
+
+```text
+Show me the available transitions and charts in the HyperFrames catalog, and
+suggest two that would suit my launch video. Do not install anything yet.
+```
+
+## 5. Which one should you use?
+
+<Tweet
+  user="AIPandaX"
+  id="2048352013487083586"
+  text="The worst part about making animations is leaving your code to click around in a video app. Hyperframes fixes this."
+/>
+
+| Build it by hand when | Use HyperFrames when |
+|-----------------------|----------------------|
+| You want to understand every part | You want good results quickly |
+| The project is small and custom | You need many scenes, captions, or transitions |
+| You do not want to install more tools | You want a catalog of parts to reuse |
+
+Another popular option is [Remotion](https://github.com/remotion-dev/remotion). It works differently and has its own license terms for companies, so read them before using it commercially.
+
+## Your turn
+
+Compare the two versions of your title card. Which one do you prefer? What did you gain, and what did you give up?

@@ -14,7 +14,7 @@ const workshops = defineCollection({
 });
 
 const steps = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/steps' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/steps' }),
   schema: z.object({
     title: z.string(),
     titleStep: z.string(),

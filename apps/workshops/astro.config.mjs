@@ -4,6 +4,7 @@ import { unified } from '@astrojs/markdown-remark';
 import rehypeExternalLinks from 'rehype-external-links';
 
 import tailwindcss from '@tailwindcss/vite';
+import mdx from '@astrojs/mdx';
 
 import cloudflare from '@astrojs/cloudflare';
 
@@ -30,6 +31,8 @@ export default defineConfig({
       ],
     }),
   },
+
+  integrations: [mdx()],
 
   adapter: cloudflare(),
 });

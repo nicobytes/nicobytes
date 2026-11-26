@@ -1,0 +1,77 @@
+---
+title: 'Give Claude your house rules'
+titleStep: 'House rules'
+description: 'Create a CLAUDE.md file, the rulebook Claude reads at the start of every session, so every animation follows the same rules.'
+order: 5
+prevStep: '04-prepare-your-computer'
+nextStep: '06-first-animation'
+---
+
+Imagine hiring a motion designer. On day one you would explain how you work: the video size, the style, and what to avoid. You do not repeat that for every project.
+
+Claude Code has the same idea. It reads a file called **CLAUDE.md** in your folder at the start of every session. That file is your rulebook.
+
+## 1. Why it matters
+
+Without rules, Claude may use a technique that looks perfect in a web browser but breaks when the computer makes the video frame by frame. A few clear rules prevent that whole class of problems.
+
+## 2. Ask Claude to create the file
+
+Paste this whole block. You do not need to understand every line. Claude does.
+
+```text
+Create a file named CLAUDE.md in this folder with exactly these rules:
+
+# Launch video project
+
+We make code-rendered videos. You write HTML and JavaScript, a hidden browser
+takes a screenshot for every frame, and ffmpeg joins the frames into an MP4.
+You cannot output a video directly.
+
+## The contract (never break these)
+1. Every frame is decided only by the time. A function called window.seek(t)
+   sets how everything looks from t (seconds) alone, with no memory of earlier frames.
+2. Forbidden: CSS animations and transitions, setTimeout, setInterval,
+   requestAnimationFrame, Date.now(), and random numbers without a fixed seed.
+3. Each scene exposes window.FPS, window.DURATION (seconds) and window.seek.
+   It may also expose window.HITS, a list of times (seconds) that should make a sound.
+4. The canvas is 1080 x 1920 (vertical) at 30 frames per second, unless I say otherwise.
+5. Use only fonts already on the computer, so the video looks the same everywhere.
+
+## Workflow
+1. Write a short storyboard (moments with timings) BEFORE writing code.
+2. Build the scene, render it, then LOOK at the result: make a contact sheet
+   image of key frames and inspect it. Never say a scene is done without having
+   looked at real frames.
+3. List the three worst problems you see, fix them, and render again.
+4. Keep reusable helpers (easing, springs) in one place.
+5. Explain what you did to me in simple, non-technical words.
+
+## Style
+- Motion eases in or out. Nothing moves in a perfectly straight, robotic way.
+- Name timings clearly in the code so they are easy to change.
+```
+
+## 3. What the rules do
+
+| Rule | Why it is there |
+|------|-----------------|
+| **The contract** | Stops Claude from using tricks that break the video |
+| **Workflow** | Forces a plan first, and makes Claude check its own pictures |
+| **Last workflow line** | Keeps Claude's explanations in plain words, for you |
+| **Style** | Keeps the motion looking professional |
+
+> **Tip:** Keep the file short. A rule gets ignored when it is buried in a very long document.
+
+## 4. Add your own taste
+
+You can add rules any time. For example:
+
+```text
+Add this rule to CLAUDE.md: our brand colors are dark background #0b0b0c and
+lime accent #c8ff00. Never use more than two colors on screen.
+```
+
+## Your turn
+
+Add one rule that reflects your own taste or brand (a color, a mood, a maximum number of words on screen). You will see Claude respect it in the next step.

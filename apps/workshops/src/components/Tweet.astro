@@ -1,0 +1,224 @@
+---
+/**
+ * Embeds a post from X using the official widgets.js.
+ *
+ * - The <blockquote> is plain, readable HTML with a link to the post, so the
+ *   content still works with JavaScript disabled or when X is blocked.
+ * - widgets.js is loaded once, and only when the first tweet is about to
+ *   scroll into view.
+ * - The embed follows the site theme and re-renders when the toggle changes.
+ *
+ * Usage (in .mdx):
+ *   <Tweet user="thegreatest_sv" id="2112609040962359354" />
+ *   <Tweet user="JJEnglert" id="2046961066437914681" caption="Optional caption" />
+ */
+interface Props {
+  /** Numeric status id from the tweet URL. */
+  id: string;
+  /** Handle (without @) from the tweet URL. */
+  user: string;
+  /** Text shown inside the fallback blockquote until the widget loads. */
+  text?: string;
+  /** Show the parent tweet and replies when the post is part of a thread. */
+  conversation?: boolean;
+  /** Maximum width of the embed in pixels (widgets.js clamps it to 250-550). */
+  width?: number;
+  /** Optional caption rendered under the embed. */
+  caption?: string;
+}
+
+const {
+  id,
+  user,
+  text,
+  conversation = false,
+  width = 550,
+  caption,
+} = Astro.props;
+
+if (!/^\d+$/.test(id)) {
+  throw new Error(`<Tweet> expects a numeric id, received "${id}".`);
+}
+
+const url = `https://x.com/${user}/status/${id}`;
+---
+
+<figure class="tweet-embed not-prose" data-tweet-id={id}>
+  <div class="tweet-embed__frame" data-loading="true">
+    <blockquote
+      class="twitter-tweet"
+      data-dnt="true"
+      data-theme="dark"
+      data-width={width}
+      data-conversation={conversation ? undefined : 'none'}
+    >
+      <p>{text ?? `Post by @${user} on X`}</p>
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        View @{user}'s post on X
+      </a>
+    </blockquote>
+  </div>
+  {caption && <figcaption class="tweet-embed__caption">{caption}</figcaption>}
+</figure>
+
+<style is:global>
+  .tweet-embed {
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tweet-embed__frame {
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Reserve space while the widget loads so the page does not jump. */
+  .tweet-embed__frame[data-loading='true'] {
+    min-height: 180px;
+    padding: 1rem 1.25rem;
+    border: 1px dashed var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    align-items: center;
+  }
+
+  .tweet-embed__frame[data-loading='true'] blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    quotes: none;
+  }
+
+  .tweet-embed__frame[data-loading='true'] blockquote p {
+    margin: 0 0 0.5rem;
+  }
+
+  .tweet-embed__frame[data-loading='true'] blockquote a {
+    color: var(--color-accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  .tweet-embed__frame .twitter-tweet {
+    margin: 0 auto !important;
+  }
+
+  .tweet-embed__frame .twitter-tweet-rendered {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .tweet-embed__caption {
+    margin-top: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--color-faint);
+    text-align: center;
+  }
+</style>
+
+<script>
+  type TwttrWidgets = { load: (el?: Element) => Promise<void> };
+  type Twttr = { widgets: TwttrWidgets };
+
+  const WIDGETS_SRC = 'https://platform.twitter.com/widgets.js';
+  const SELECTOR = '.tweet-embed__frame';
+
+  let widgetsPromise: Promise<Twttr> | null = null;
+
+  function loadWidgets(): Promise<Twttr> {
+    if (widgetsPromise) return widgetsPromise;
+
+    widgetsPromise = new Promise<Twttr>((resolve, reject) => {
+      const existing = (window as unknown as { twttr?: Twttr }).twttr;
+      if (existing?.widgets) {
+        resolve(existing);
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = WIDGETS_SRC;
+      script.async = true;
+      script.onload = () => {
+        const twttr = (window as unknown as { twttr?: Twttr }).twttr;
+        if (twttr?.widgets) resolve(twttr);
+        else reject(new Error('widgets.js loaded without window.twttr'));
+      };
+      script.onerror = () => reject(new Error('Could not load widgets.js'));
+      document.head.appendChild(script);
+    });
+
+    // Allow a later tweet to retry if the first attempt failed (e.g. offline).
+    widgetsPromise.catch(() => {
+      widgetsPromise = null;
+    });
+
+    return widgetsPromise;
+  }
+
+  const isLight = () => document.documentElement.classList.contains('light');
+
+  const frames = Array.from(
+    document.querySelectorAll<HTMLElement>(SELECTOR),
+  ).map((frame) => ({
+    frame,
+    // Keep the original markup so the embed can be rebuilt on theme change.
+    fallback: frame.innerHTML,
+    rendered: false,
+  }));
+
+  async function render(entry: (typeof frames)[number]) {
+    const { frame, fallback } = entry;
+
+    frame.innerHTML = fallback;
+    frame
+      .querySelector('blockquote')
+      ?.setAttribute('data-theme', isLight() ? 'light' : 'dark');
+
+    try {
+      const twttr = await loadWidgets();
+      await twttr.widgets.load(frame);
+      frame.removeAttribute('data-loading');
+      entry.rendered = true;
+    } catch {
+      // Keep the readable fallback link in place.
+      frame.setAttribute('data-loading', 'true');
+    }
+  }
+
+  const observer = new IntersectionObserver(
+    (items) => {
+      for (const item of items) {
+        if (!item.isIntersecting) continue;
+        observer.unobserve(item.target);
+        const entry = frames.find(({ frame }) => frame === item.target);
+        if (entry) void render(entry);
+      }
+    },
+    { rootMargin: '600px 0px' },
+  );
+
+  for (const { frame } of frames) observer.observe(frame);
+
+  // Re-render already loaded tweets when the theme toggle flips <html class="light">.
+  let lastLight = isLight();
+  new MutationObserver(() => {
+    const light = isLight();
+    if (light === lastLight) return;
+    lastLight = light;
+    for (const entry of frames) {
+      if (entry.rendered) void render(entry);
+    }
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+</script>

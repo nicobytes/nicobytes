@@ -1,0 +1,96 @@
+---
+title: 'How an AI makes a video'
+titleStep: 'How it works'
+description: 'A plain-language explanation: Claude does not film or paint a video. It writes a small program that draws every frame, then a tool joins the frames into an MP4.'
+order: 2
+prevStep: '01-welcome'
+nextStep: '03-open-claude-code'
+---
+
+import Tweet from '../../../components/Tweet.astro';
+
+Before you open any app, let's understand what is going on. It takes five minutes and makes everything later easier.
+
+## 1. Claude cannot hand you a video
+
+Claude works with text. It cannot output a video file the way it outputs an email. What it **can** do extremely well is write computer programs.
+
+So the trick is this: Claude writes a program that **draws a picture for any moment in time**. Then the computer asks that program for hundreds of pictures, one after another, and joins them into a video.
+
+## 2. Think of a flipbook
+
+Remember the little notebooks where you draw a stick figure on every page, then flip the pages fast?
+
+| Flipbook | Our video |
+|----------|-----------|
+| Each page is one drawing | Each **frame** is one picture |
+| You flip fast to see movement | The video plays 30 frames every second |
+| You draw page 1, page 2, page 3... | Claude's program draws the frame for 0.00 s, 0.03 s, 0.06 s... |
+| The final flipbook | The finished **MP4** file |
+
+A 5-second video at 30 frames per second is **150 pictures**. A 15-second video at 60 frames per second is 900 pictures. The computer makes them in a minute or two.
+
+## 3. The big rule: a frame depends only on the time
+
+The one rule that makes this work: **every frame must be fully decided by the moment in time it shows.** Ask for "the picture at 1.5 seconds" and you always get the same picture, no matter what happened before.
+
+That is why we give Claude a rules file later. Without it, Claude might use tricks that look great in a web browser but break when the computer is jumping from frame to frame.
+
+<details>
+<summary>For the curious: what the program looks like</summary>
+
+You never have to read this. But if you are curious, this is the idea in a few lines:
+
+```js
+// Given a time in seconds, set how everything looks at that exact moment.
+function seek(t) {
+  const progress = Math.min(1, Math.max(0, (t - 0.5) / 1.0)); // 0 to 1 between 0.5s and 1.5s
+  title.style.opacity = progress;                              // fade in
+  title.style.transform = `translateY(${(1 - progress) * 80}px)`; // rise up
+}
+```
+
+The computer calls this function once per frame, takes a screenshot each time, and joins the screenshots.
+
+</details>
+
+## 4. The loop that makes Claude Code special
+
+In a normal chat, an AI writes code and you have to test it. In Claude Code, Claude can do the whole loop alone:
+
+1. Write the animation
+2. Render the frames
+3. **Look at the pictures** it just made
+4. Notice what is wrong
+5. Fix it and render again
+
+That "look at your own work and fix it" step is what separates a rough draft from a good video.
+
+## 5. What the "one-prompt" videos hide
+
+The article behind the reference post makes an important point. The best "one-prompt" videos did not come from one short sentence. They came from a **very long, detailed brief**, a set of reusable rules, and many hours of back and forth.
+
+Here is the kind of post that gets people excited:
+
+<Tweet
+  user="JJEnglert"
+  id="2046961066437914681"
+  text="Motion graphics used to take me an hour per scene. Now I'm creating them in 3-5 minutes."
+/>
+
+Both things can be true. The workflow really is fast. But the speed comes from a good setup, and a good setup is exactly what you will build in this workshop.
+
+## 6. Quick vocabulary
+
+| Word | Simple meaning |
+|------|----------------|
+| **Frame** | One picture in the video |
+| **Render** | Making all the pictures and joining them into a video |
+| **MP4** | The common video file format that plays almost everywhere |
+| **Folder** | The place on your computer where Claude will keep all the project files |
+| **Prompt** | The message you type to Claude |
+| **Brief** | A detailed description of the video you want |
+
+## Your turn
+
+Without looking back, explain the flipbook idea to someone next to you in one sentence. If you can, you are ready.

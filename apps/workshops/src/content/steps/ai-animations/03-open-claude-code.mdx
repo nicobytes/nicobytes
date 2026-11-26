@@ -1,0 +1,63 @@
+---
+title: 'Open Claude Code in the desktop app'
+titleStep: 'Open Claude Code'
+description: 'Create a project folder, open the Claude desktop app, switch to the Code tab, and start a session that works inside your folder.'
+order: 3
+prevStep: '02-how-it-works'
+nextStep: '04-prepare-your-computer'
+---
+
+You will do all the work inside the Claude desktop app. No terminal, no commands.
+
+## 1. Create an empty folder
+
+Claude needs one place to keep everything it makes: the animation, the sound, and the final video.
+
+1. On your computer, create a new empty folder.
+2. Name it **launch-video**.
+3. Put it somewhere easy to find, like your Desktop or Documents.
+
+## 2. Open the Claude desktop app
+
+If you do not have it yet, download it from [claude.com/download](https://claude.com/download) and sign in.
+
+## 3. Switch to the Code tab
+
+Near the top of the window, next to the button that shows and hides the left sidebar, there is a switch between two modes. The one with the **`</>`** icon is **Code**. Click it.
+
+> **Why Code and not a normal chat?** In a normal chat, Claude can only talk. In Code, Claude can create files, run programs on your computer, and look at the results. We need that for video.
+
+## 4. Start a new session
+
+1. Click **New** in the left sidebar.
+2. Under the prompt box, find the **environment** picker. Choose to work in a **folder on your computer** and select your **launch-video** folder.
+3. Do not choose a cloud environment. Rendering a video needs software on your own machine.
+
+> Labels can change slightly between versions of the app. Look for the option that says you are working in a local folder.
+
+The box at the bottom that says **Describe a task or ask a question** is where you will type or paste every prompt in this workshop.
+
+## 5. Choose the model
+
+Near the prompt box there is a selector for the model and how hard it thinks. The reference article uses **Opus**, so pick an Opus model if you can. Leave the effort at its default for now. We will use it on purpose in [step 8](/ai-animations/08-brief-and-effort).
+
+## 6. Say hello and learn about permissions
+
+Paste this and press Enter:
+
+```text
+Hi! Look at this folder and tell me what is in it. Then explain in simple words
+what you can and cannot do for me here.
+```
+
+Claude will answer. Soon it will also **ask permission** before doing things like creating files or running programs on your computer. This is a safety feature.
+
+| When Claude asks | What to do |
+|------------------|------------|
+| To create or change files in your project folder | Allow it. That is the whole point |
+| To run a command that matches what you asked | Read the short description, then allow it |
+| To do something you did not ask for, or anything that surprises you | Say no and ask: *"Why do you need that?"* |
+
+## Your turn
+
+Ask Claude: *"What kind of videos can you make for me with the tools on this computer?"* and see how it answers. You will compare this answer with what you can do at the end of the workshop.

@@ -1,0 +1,7 @@
+{
+  "title": "AI Animations with Claude Code",
+  "description": "No coding needed. Use the Claude desktop app to make real animated videos: Claude writes the code, draws every frame, checks its own work, adds sound, and exports an MP4. Build a launch animation step by step.",
+  "order": 4,
+  "level": "beginner",
+  "tags": ["claude-code", "animation", "motion-design", "no-code", "hyperframes"]
+}

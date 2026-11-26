@@ -1,0 +1,72 @@
+---
+title: 'Let Claude review its own work'
+titleStep: 'Review loop'
+description: 'Use a contact sheet, a photo strip of key frames, so Claude finds the three worst problems in its own animation and fixes them.'
+order: 9
+prevStep: '08-brief-and-effort'
+nextStep: '10-add-sound'
+---
+
+The first render is never the final one. What separates a decent video from a good one is **iteration**, and Claude can iterate without you.
+
+## 1. The loop
+
+1. Claude renders the video
+2. Claude makes a **contact sheet**: one image with many key frames, like a photo strip
+3. Claude looks at the image and scores it
+4. Claude lists the **three worst problems**
+5. Claude fixes them and renders again
+
+Three problems, not thirty. A short list gets fixed properly. A long list gets half fixed.
+
+## 2. What a contact sheet looks like
+
+Here is a contact sheet for our title card: four moments in one image.
+
+![Four frames of the title card: empty, words entering, title complete, subtitle visible](/images/ai-animations/contact-sheet.png)
+
+At a glance you can check the timing, what is most important on screen, and whether anything overlaps. Claude can read images, so it can do this too.
+
+## 3. The review prompt
+
+Paste this after any render:
+
+```text
+Review the video like a motion designer would:
+1. Make a contact sheet of the key frames and open it.
+2. Score each moment from 1 to 10 for clarity, timing, and polish.
+3. List the three worst problems, most serious first.
+4. Fix only those three. Do not touch anything else.
+5. Render again and show me the new contact sheet.
+Stop after two rounds, or sooner if every moment scores 8 or more.
+```
+
+The limits matter:
+
+| Instruction | What it prevents |
+|-------------|------------------|
+| "Fix only those three" | Claude rewriting things that were already fine |
+| "Stop after two rounds" | Endless loops that burn time |
+| "Score each moment" | Vague answers like "looks good" |
+
+## 4. Zoom in when something looks wrong
+
+A small thumbnail hides details. When something seems off, ask:
+
+```text
+Show me a close-up of the moment around 1.2 seconds at full size.
+```
+
+Or ask for **every frame** between 0.8 and 1.4 seconds, to judge how a movement feels. Problems in motion live between frames.
+
+## 5. What the loop can and cannot do
+
+| Claude catches | You still decide |
+|----------------|------------------|
+| Text running off the screen | Whether the mood is right |
+| Two things overlapping | Which moment deserves emphasis |
+| A hook that arrives too late | When to remove a moment entirely |
+
+## Your turn
+
+Take your brief, ask Claude to build the first version, then run the review loop twice. Compare version one with version three.

@@ -1,0 +1,66 @@
+---
+title: 'Let Claude prepare your computer'
+titleStep: 'Prepare your computer'
+description: 'Ask Claude to check and install the free tools needed to render video, and to prove that everything works with a small test.'
+order: 4
+prevStep: '03-open-claude-code'
+nextStep: '05-house-rules'
+---
+
+Making a video needs a few free tools working together. You do not have to install them yourself. Claude will check what is missing, install it, and test it.
+
+## 1. What the tools do
+
+| Tool | What it does for you |
+|------|----------------------|
+| **Node.js** | Runs the program that makes the pictures |
+| **A hidden browser** (Playwright) | Draws every frame, like taking a screenshot of a web page |
+| **ffmpeg** | Joins the pictures into a video and adds sound |
+| **Python** | Used later to make simple sound effects |
+
+## 2. Ask Claude to set everything up
+
+Paste this into the prompt box:
+
+```text
+I want to make animated videos by having you write a program that draws every
+frame, then join the frames into an MP4. Please check whether this computer has:
+- Node.js version 22 or newer
+- ffmpeg
+- Python 3
+- Playwright with its Chromium browser, installed for this folder
+
+Install anything that is missing, one thing at a time, and tell me in simple
+words what each step does before you run it. At the end, run a small test: open
+a web page in the hidden browser, take a screenshot, and use ffmpeg to make a
+one-second test video. Tell me clearly whether it worked.
+```
+
+## 3. What will happen
+
+Claude will run several checks and ask your permission each time it wants to install or run something. This can take a few minutes, because it downloads a browser (about 100 MB).
+
+> **Passwords:** On a Mac or Linux computer, installing a tool can ask for your computer password. That is normal when Claude has told you what the command is for. If you are unsure, ask: *"Why does this need my password?"* before you continue.
+
+## 4. If something goes wrong
+
+Do not worry. This is the part where Claude is most useful. Just tell it what you see:
+
+```text
+That did not work. Here is what happened: [paste the message or describe it].
+Please figure out why and fix it, explaining in simple words.
+```
+
+| Situation | What to say |
+|-----------|-------------|
+| A tool is "not found" | *"Please install it and check again."* |
+| An error message appears | *"Please read the error and fix it."* |
+| You do not understand a step | *"Explain that in simpler words."* |
+
+## 5. Success looks like this
+
+Claude reports that all four tools work, and a small test video exists in your folder. If Claude says so, you are ready. You will not have to do this again.
+
+## Your turn
+
+Ask Claude: *"Which files did you create in this folder, and which can I delete?"* Understanding your project folder will help you later.

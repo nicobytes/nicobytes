@@ -1,0 +1,73 @@
+---
+title: 'Your first animation'
+titleStep: 'First animation'
+description: 'Ask Claude for a 5-second vertical title card, let it build and render the video, and watch the result.'
+order: 6
+prevStep: '05-house-rules'
+nextStep: '07-make-it-bounce'
+---
+
+Time to make something move. In this step you ask for a 5-second title card, and Claude builds, renders, and shows you the video.
+
+## 1. Paste the prompt
+
+```text
+Create a 5-second title card for a product launch, as a vertical video.
+- Dark background with a soft lime glow at the top (accent color #c8ff00)
+- A small uppercase label "Introducing", with a lime line under it that grows from the left
+- The title "Ship faster with code." where each word rises in, one after the other
+- A subtitle that fades in after the title
+- Everything fades out during the last 0.4 seconds
+
+Follow the rules in CLAUDE.md. First tell me your plan in two or three sentences.
+Then build it, render it to out/video.mp4, and open the video for me.
+```
+
+You can replace the text with your own product name and slogan.
+
+## 2. What happens
+
+Claude will:
+
+1. Tell you the plan
+2. Create the scene and a small program that renders it (it asks permission to create files)
+3. Render **150 pictures** and join them into a video, which takes about 20 seconds
+4. Open the video for you
+
+Claude's answer may look a bit different from the example below. That is normal. Here is the kind of result to expect:
+
+<video
+  controls
+  muted
+  loop
+  playsinline
+  width="270"
+  style={{ borderRadius: '0.75rem', margin: '1.5rem auto', display: 'block' }}
+>
+  <source src="/images/ai-animations/title-card.mp4" type="video/mp4" />
+</video>
+
+> **Can't find the video?** Ask Claude: *"Show me where the video is and open the folder."*
+
+## 3. Describe what you want to change
+
+Watch the video two or three times. Then give feedback the way you would to a human designer, in everyday words:
+
+```text
+The title appears too early. Wait about half a second, then start.
+Make the label smaller and the title bigger. Render again and show me.
+```
+
+You do not need technical terms. Claude translates "bigger", "later", and "calmer" into numbers.
+
+## 4. Good feedback in one line
+
+| Weak feedback | Better feedback |
+|---------------|-----------------|
+| "Make it better" | "Make the title bigger and the subtitle quieter" |
+| "It feels wrong" | "The words arrive too fast; slow them down" |
+| "More modern" | "Use more empty space and fewer elements on screen" |
+
+## Your turn
+
+Change **one** thing: the text, the accent color, or the speed. Render again and compare the two videos. Notice how little you had to explain.

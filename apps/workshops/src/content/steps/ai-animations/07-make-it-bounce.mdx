@@ -1,0 +1,67 @@
+---
+title: 'Make the motion feel alive'
+titleStep: 'Make it bounce'
+description: 'Learn the vocabulary of motion so you can ask Claude for springs, easing, and staggered entrances in plain language.'
+order: 7
+prevStep: '06-first-animation'
+nextStep: '08-brief-and-effort'
+---
+
+Your title card works, but movement may feel a little robotic. Real objects do not stop dead. They slow down, overshoot, and settle. A few words are enough to ask for that.
+
+## 1. Three ideas that change everything
+
+| Idea | What it feels like | Where to use it |
+|------|--------------------|-----------------|
+| **Easing** | Starts or ends softly, never abruptly | Almost everything |
+| **Spring** | Overshoots a little and settles, like a bouncy ball | Things that **arrive**: titles, cards, icons |
+| **Stagger** | Elements start one after another, not all at once | Lists, words, groups |
+
+A good rule: use **springs for things that arrive**, and **easing for things that leave**.
+
+## 2. Ask for the feeling
+
+Paste this to give the title a spring entrance:
+
+```text
+Make the title words land with a springy bounce: they should rise slightly past
+their final position and settle back. Keep a small delay between words (about
+0.12 seconds). Make sure it still follows the rules in CLAUDE.md. Render and open the video.
+```
+
+> **Why this is safe:** A spring in a video is calculated from a formula for the exact time of each frame. That keeps it inside our "a frame depends only on the time" rule. Claude knows how to do this.
+
+## 3. A dictionary for tuning
+
+You never need to type numbers. Use these words and Claude adjusts the settings:
+
+| You say | What changes |
+|---------|--------------|
+| "Snappier", "sharper" | Faster, firmer movement |
+| "Softer", "calmer" | Slower, gentler movement |
+| "Less bounce", "more confident" | Settles quickly with little overshoot |
+| "More playful" | Bigger, longer bounce |
+| "Heavier" | Slower start, more weight |
+| "Tighter stagger" | Smaller delay between elements |
+
+## 4. Describe the personality
+
+You can also describe the character of the motion, not the movement itself:
+
+```text
+Make the whole animation feel heavier and more confident, like a premium
+product. Less bounce, slightly slower. Tell me what you changed in simple
+words, then render and open the video.
+```
+
+## 5. Compare versions
+
+Ask Claude to keep the older versions so you can compare:
+
+```text
+Save this version as out/version-2.mp4 and keep the previous one as out/version-1.mp4.
+```
+
+## Your turn
+
+Give the label and the subtitle their own personality: for example a spring with no bounce for the label, and a gentle fade for the subtitle. Render and compare three feelings in one video.
