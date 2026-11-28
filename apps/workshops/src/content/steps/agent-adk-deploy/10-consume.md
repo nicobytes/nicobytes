@@ -1,7 +1,7 @@
 ---
 title: 'Prueba tu agente desplegado'
 titleStep: 'Prueba REST'
-description: 'Prueba el agente desplegado con un access token temporal y la REST API de Vertex AI Agent Engine.'
+description: 'Prueba el agente desplegado con un access token temporal y la REST API de Agent Runtime.'
 order: 10
 prevStep: '09-deploy'
 nextStep: '11-consume-prod'
@@ -82,6 +82,6 @@ Deberías ver fragmentos de la respuesta en la terminal, en español. Esa pregun
 | `401 Unauthorized` | Token expirado → `gcloud auth print-access-token` de nuevo. |
 | `404 Not Found` | `PROJECT_ID`, `DEPLOY_REGION` o `ENGINE_ID` incorrectos. |
 | Sesión no encontrada | Creaste la sesión con otro `session_id` o no ejecutaste el paso 2. |
-| Permisos denegados | La cuenta de `gcloud` necesita roles de Vertex AI en el proyecto (paso 6). |
+| Permisos denegados | La cuenta de `gcloud` necesita el rol **Agent Platform User** (`roles/aiplatform.user`) en el proyecto (paso 6). |
 
 Con esto ya tienes un flujo mínimo para probar el agente desde cualquier cliente HTTP. El token de usuario caduca pronto y no sirve para microservicios en producción. En el **siguiente paso** verás cómo integrarlo con **Service Account**, ADC y un cliente en **Python** sin depender de `gcloud`.

@@ -48,7 +48,7 @@ Using project root directory: /ruta/a/my-first-agent
   📦 Auto-generated requirements: app/app_utils/.requirements.txt
 
     ╔═══════════════════════════════════════════════════════════╗
-    ║   🤖 DEPLOYING AGENT TO VERTEX AI AGENT ENGINE 🤖         ║
+    ║   🤖 DEPLOYING AGENT TO AGENT RUNTIME 🤖                  ║
     ╚═══════════════════════════════════════════════════════════╝
 
 📋 Deployment Parameters:

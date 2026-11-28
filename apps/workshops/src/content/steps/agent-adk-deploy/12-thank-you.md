@@ -30,7 +30,7 @@ En este taller desplegaste e integraste tu agente con:
 | **Agente local** | Creaste el scaffold con `agents-cli`, ajustaste la instrucción y lo corriste con `agents-cli playground` |
 | **Proyecto GCP** | Creaste el proyecto, activaste facturación y las APIs de Agent Runtime |
 | **gcloud CLI** | Instalaste el CLI, iniciaste sesión, elegiste el proyecto y habilitaste las APIs |
-| **Vertex AI** | Alineaste `agents-cli`, `gcloud` y `.env` para Agent Platform en local |
+| **Agent Platform** | Alineaste `agents-cli`, `gcloud` y `.env` para Gemini Enterprise Agent Platform en local |
 | **Despliegue** | Publicaste el agente en Agent Runtime y guardaste el Reasoning Engine ID |
 | **Prueba REST** | Probaste `async_create_session` y `async_stream_query` con `curl` |
 | **Microservicios** | Integraste el agente con SA/ADC desde Python |
@@ -40,7 +40,7 @@ En este taller desplegaste e integraste tu agente con:
 El viaje no termina aquí. Algunas ideas para seguir:
 
 1. **Documentación de ADK** — Profundiza en orquestación, callbacks, evaluación y más tools en [adk.dev](https://adk.dev/).
-2. **Agent Engine** — Gestiona acceso, sesiones y observabilidad en la [consola de Vertex AI](https://console.cloud.google.com/vertex-ai/agents/agent-engines).
+2. **Agent Runtime** — Gestiona acceso, sesiones y observabilidad en la [consola de Gemini Enterprise Agent Platform](https://console.cloud.google.com/vertex-ai/agents/agent-engines).
 3. **Evaluación** — Antes de escalar tráfico, define evalsets y métricas con `agents-cli eval`.
 4. **Observabilidad** — Trazas, logs y analytics para entender qué hace tu agente en producción.
 5. **Skills dinámicas** — Cuando tu agente crezca en capacidades, explora cargar skills en runtime.

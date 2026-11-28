@@ -105,17 +105,17 @@ Es normal que la primera ejecución falle con un error de autenticación similar
 
 ![Terminal mostrando un RefreshError de Google Auth al ejecutar agents-cli playground](/images/adk/gcloud-auth.png)
 
-Por defecto, ADK intenta usar **Vertex AI** y espera credenciales de Google Cloud Application Default Credentials (ADC). Si aún no las tienes configuradas, verás un mensaje como:
+Por defecto, ADK intenta usar **Gemini Enterprise Agent Platform** (antes Vertex AI) y espera credenciales de Google Cloud Application Default Credentials (ADC). Si aún no las tienes configuradas, verás un mensaje como:
 
 ```text
 google.auth.exceptions.RefreshError: Reauthentication is needed.
 Please run 'gcloud auth application-default login' to reauthenticate.
 ```
 
-Para resolverlo con Vertex AI, autentícate con:
+Para resolverlo con Agent Platform, autentícate con:
 
 ```bash
 gcloud auth application-default login
 ```
 
-En este taller **vamos a omitir ese flujo por ahora**. En el siguiente paso configurarás una **API key de Google AI Studio** para que el agente funcione en local sin depender de Vertex AI.
+En este taller **vamos a omitir ese flujo por ahora**. En el siguiente paso configurarás una **API key de Google AI Studio** para que el agente funcione en local sin depender de Agent Platform.
