@@ -2,12 +2,12 @@
 title: 'Configura Vertex AI en tu proyecto'
 titleStep: 'Vertex AI'
 description: 'Autentica con agents-cli, alinea gcloud y prepara .env para usar Agent Platform en local antes del despliegue.'
-order: 6
-prevStep: '05-local-agent'
-nextStep: '07-deploy'
+order: 8
+prevStep: '07-gcloud-cli'
+nextStep: '09-deploy'
 ---
 
-En el paso anterior el agente ya respondía en local con **API key de AI Studio**. Ahora lo pasas a **Agent Platform** (antes Vertex AI): mismas credenciales de `gcloud`, variables de entorno actuales y una prueba en el playground antes de desplegar.
+El agente ya respondió en local con la **API key de AI Studio**, y en el paso anterior dejaste **`gcloud`** autenticado. Ahora lo pasas a **Agent Platform** (antes Vertex AI): mismas credenciales, variables de entorno actuales y una prueba en el playground antes de desplegar.
 
 ## 1. Verifica la autenticación
 
@@ -26,7 +26,7 @@ Authentication
   Authenticated as tu-correo@gmail.com for project tu-project-id (Application Default Credentials)
 ```
 
-Sustituye `tu-correo@gmail.com` y `tu-project-id` por tu cuenta y el **Project ID** que anotaste en el paso 3.
+Sustituye `tu-correo@gmail.com` y `tu-project-id` por tu cuenta y el **Project ID** que anotaste en el paso 6.
 
 > **Nota:** La API key de AI Studio sigue sirviendo para iterar en local si la dejas en `.env` y `GOOGLE_GENAI_USE_ENTERPRISE=0`. Cuando actives Agent Platform (`GOOGLE_GENAI_USE_ENTERPRISE=True`), el agente usará las credenciales de `gcloud` y la configuración del proyecto. El nombre anterior de esa variable es `GOOGLE_GENAI_USE_VERTEXAI`: ADK 2.15 todavía lo acepta, pero avisa que está deprecado.
 
@@ -70,7 +70,7 @@ GOOGLE_GENAI_USE_ENTERPRISE=True
 
 No pongas una API key real. Con Agent Platform el agente no la necesita: puedes dejar `GOOGLE_API_KEY` vacía.
 
-- **`GOOGLE_CLOUD_PROJECT`**: el mismo Project ID del paso 3.
+- **`GOOGLE_CLOUD_PROJECT`**: el mismo Project ID del paso 6.
 - **`GOOGLE_CLOUD_LOCATION`**: indica **dónde se invocan los modelos Gemini** en Agent Platform, no dónde se despliega tu app Python.
 - **`GOOGLE_GENAI_USE_ENTERPRISE=True`**: indica al SDK que use Agent Platform con las credenciales de GCP. Equivale al antiguo `GOOGLE_GENAI_USE_VERTEXAI=True`.
 

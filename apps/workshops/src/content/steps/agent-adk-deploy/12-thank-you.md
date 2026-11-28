@@ -2,8 +2,8 @@
 title: '¡Gracias por completar el taller!'
 titleStep: 'Gracias'
 description: 'Resumen del recorrido: de la arquitectura del deploy a Agent Runtime y al consumo en producción con REST y microservicios.'
-order: 10
-prevStep: '09-consume-prod'
+order: 12
+prevStep: '11-consume-prod'
 ---
 
 > ¡Felicitaciones! Has completado **Despliegue tu Agent**. Llevaste el agente — el mismo de [Tu primer Agent con Google ADK](/agent-adk/01-welcome), armado también en este taller — desde tu máquina local hasta **Agent Runtime** en la nube, con consumo REST e integración lista para microservicios.
@@ -12,9 +12,9 @@ prevStep: '09-consume-prod'
 
 En este taller desplegaste e integraste tu agente con:
 
+- El **agente en local** (`get_weather`, `get_products`) probado con API key, `adk run` y `adk web`, antes de tocar Google Cloud
 - Un **proyecto de Google Cloud** con facturación y APIs de Agent Runtime habilitadas
 - **gcloud CLI** instalado, autenticado, con el proyecto seleccionado y las APIs activas
-- El **agente en local** (`get_weather`, `get_products`) probado con `adk run` / `adk web` antes del deploy
 - **Agent Platform** configurada en `.env` para probar el agente en local antes del deploy
 - Un **despliegue en Agent Runtime** con `agents-cli deploy`
 - **Consumo del agente** vía REST API: primero con token de usuario, después con **Service Account / ADC** desde Python
@@ -25,9 +25,11 @@ En este taller desplegaste e integraste tu agente con:
 |------|-------------|
 | **Bienvenida** | Viste el objetivo: publicar el agente y llamarlo desde otro servicio |
 | **Arquitectura** | Ubicaste el agente local, Agent Platform y Agent Runtime en el mapa |
+| **Entorno** | Instalaste Python, uv y agents-cli, sin gcloud |
+| **API key** | Sacaste una clave de AI Studio para Gemini en local |
+| **Agente local** | Dejaste el agente corriendo con `adk run` y `adk web` |
 | **Proyecto GCP** | Creaste el proyecto, activaste facturación y las APIs de Agent Runtime |
 | **gcloud CLI** | Instalaste el CLI, iniciaste sesión, elegiste el proyecto y habilitaste las APIs |
-| **Agente local** | Dejaste el agente corriendo en tu máquina con `adk run` y `adk web` |
 | **Vertex AI** | Alineaste `agents-cli`, `gcloud` y `.env` para Agent Platform en local |
 | **Despliegue** | Publicaste el agente en Agent Runtime y guardaste el Reasoning Engine ID |
 | **Prueba REST** | Probaste `async_create_session` y `async_stream_query` con `curl` |

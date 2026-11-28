@@ -4,7 +4,7 @@ titleStep: 'Arquitectura'
 description: 'Mapa de la plataforma de agentes de Google y el camino de este taller: del agente local a Agent Runtime y a quien lo consume.'
 order: 2
 prevStep: '01-welcome'
-nextStep: '03-google-project'
+nextStep: '03-setup'
 ---
 
 Antes de crear el proyecto en Google Cloud, mira el mismo mapa del taller anterior. Allí construías el agente. Aquí el recorrido es el de **publicarlo** y **llamarlo** desde otro proceso.
@@ -42,4 +42,4 @@ Para probar a mano, el token sale de `gcloud auth print-access-token`. Caduca en
 
 En producción el cliente es otro. Un microservicio en Cloud Run, GKE o tu propio servidor usa una **cuenta de servicio** (o Application Default Credentials si ya corre en Google Cloud). La librería `google-auth` renueva el token. El agente remoto sigue siendo el mismo: mismas tools, mismo prompt.
 
-En el siguiente paso crearás el **proyecto de GCP** donde van a vivir ese runtime y esas credenciales.
+Eso es el final del recorrido. El arranque es más chico: en los próximos pasos instalas el entorno, sacas una API key de AI Studio y corres el agente en tu máquina. El proyecto de GCP y `gcloud` entran cuando esa respuesta local ya funciona.

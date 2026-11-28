@@ -10,9 +10,9 @@ En este codelab vas a **publicar** un agente hecho con el [Agent Development Kit
 
 ## Qué vas a hacer
 
-- Crear un proyecto de Google Cloud y habilitar las APIs de Agent Runtime
-- Instalar y autenticar **gcloud CLI**
-- Armar (o reutilizar) el agente y probarlo en local con `adk run` y `adk web`
+- Dejar el entorno listo (Python, uv, agents-cli) y una **API key de AI Studio**
+- Armar (o reutilizar) el agente y probarlo en local con `adk run` y `adk web`, sin Google Cloud
+- Recién entonces: crear el proyecto, instalar **gcloud** y habilitar las APIs
 - Desplegarlo con `agents-cli deploy`
 - Consumirlo por **REST**: primero con un token de tu usuario y después desde un cliente Python con cuenta de servicio
 
@@ -25,7 +25,7 @@ En este codelab vas a **publicar** un agente hecho con el [Agent Development Kit
 ## Qué necesitas
 
 - Un navegador web, como Chrome
-- Una cuenta de Google. El despliegue pide **facturación** activa en el proyecto: es normal, y el taller crea recursos de pago
+- Una cuenta de Google, para la API key de AI Studio. La **facturación** de Google Cloud hace falta más adelante, solo cuando despliegues
 - Conocimientos básicos de Python y de la terminal
 - El agente del taller anterior, **o** ganas de generarlo en el paso de agente local. Este taller se sigue solo
 

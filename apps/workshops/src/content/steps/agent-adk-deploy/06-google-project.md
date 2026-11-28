@@ -2,16 +2,16 @@
 title: 'Crea tu proyecto en Google Cloud'
 titleStep: 'Proyecto GCP'
 description: 'Crea un proyecto en Google Cloud, activa la facturación y habilita las APIs de Agent Runtime.'
-order: 3
-prevStep: '02-arquitect'
-nextStep: '04-gcloud-cli'
+order: 6
+prevStep: '05-local-agent'
+nextStep: '07-gcloud-cli'
 ---
 
-En el paso anterior viste el mapa: tu máquina prueba el agente y **Agent Runtime** lo publica. Para eso hace falta un **proyecto de GCP**, el contenedor de recursos, facturación y permisos donde va a vivir.
+El agente ya respondió en tu máquina con la API key. Para **publicarlo** hace falta un **proyecto de GCP**: el contenedor de recursos, facturación y permisos donde va a vivir.
 
 En este paso lo creas (o eliges uno que ya tengas) y habilitas las APIs de **Agent Runtime** desde la consola. En el siguiente instalarás **gcloud CLI**, iniciarás sesión, elegirás este proyecto y habilitarás las mismas APIs desde la terminal.
 
-> **Nota:** Si ya armaste el agente en [Tu primer Agent con Google ADK](/agent-adk/01-welcome), lo reutilizarás más adelante. Si no, el paso de agente local lo genera. Aquí solo necesitas el proyecto de la nube.
+> **Nota:** La carpeta `my-first-agent` ya debería existir (el paso anterior, o [Tu primer Agent con Google ADK](/agent-adk/01-welcome)). Aquí creas el proyecto de la nube, que es otra cosa: el contenedor de facturación y APIs.
 
 ## 1. Crea (o elige) un proyecto en Google Cloud
 

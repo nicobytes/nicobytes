@@ -2,9 +2,9 @@
 title: 'Instala y configura gcloud CLI'
 titleStep: 'gcloud CLI'
 description: 'Instala el Google Cloud CLI en macOS, Linux y Windows, inicia sesión, elige el proyecto y habilita las APIs del despliegue.'
-order: 4
-prevStep: '03-google-project'
-nextStep: '05-local-agent'
+order: 7
+prevStep: '06-google-project'
+nextStep: '08-config'
 ---
 
 En el paso anterior creaste tu **proyecto de GCP**. Ahora dejas la terminal lista: el **Google Cloud CLI** (`gcloud`) es lo que usan el resto de comandos de este taller (`gcloud config set project`, las credenciales ADC, `agents-cli deploy` y `gcloud auth print-access-token`).
@@ -168,4 +168,4 @@ Comprueba:
 gcloud services list --enabled --project=TU_PROJECT_ID
 ```
 
-Con `gcloud` instalado, la sesión iniciada, el proyecto seleccionado, ADC listas y las APIs habilitadas, el siguiente paso arma el agente en local — el mismo de [Tu primer Agent con Google ADK](/agent-adk/01-welcome) — para poder desplegarlo sin depender de ese taller.
+Con `gcloud` instalado, la sesión iniciada, el proyecto seleccionado, ADC listas y las APIs habilitadas, el siguiente paso cambia el `.env` del agente a **Agent Platform**. El agente local que ya corre con API key no se toca hasta ese cambio.

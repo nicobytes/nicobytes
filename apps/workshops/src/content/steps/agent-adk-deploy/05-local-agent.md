@@ -1,45 +1,19 @@
 ---
 title: 'Arma y ejecuta el agente en local'
 titleStep: 'Agente local'
-description: 'Recrea el agente del taller anterior, entiende su Agent, tools y variables de entorno, y pruébalo con adk run y adk web.'
+description: 'Crea el agente del taller anterior, deja la API key en .env y pruébalo con adk run y adk web, sin Google Cloud.'
 order: 5
-prevStep: '04-gcloud-cli'
-nextStep: '06-config'
+prevStep: '04-api-key'
+nextStep: '06-google-project'
 ---
 
-El despliegue publica un agente que ya existe en tu máquina. Es el que se construye en [Tu primer Agent con Google ADK](/agent-adk/01-welcome): un pirata con dos function tools, `get_weather` y `get_products`. Si ya lo tienes en `my-first-agent` y el playground responde, lee la estructura y salta al apartado 6 para dejar el `.env` de desarrollo local. Si entras solo a este taller, este paso lo genera desde cero.
+Con Python, uv, agents-cli y la API key del paso anterior ya puedes ver al agente responder. Es el de [Tu primer Agent con Google ADK](/agent-adk/01-welcome): un pirata con `get_weather` y `get_products`. Si ya lo tienes en `my-first-agent` y el playground contesta, revisa el `.env` del apartado 5 y salta a ejecutarlo. Si entras solo a este taller, este paso lo genera.
 
-## 1. Prepara Python, uv y agents-cli
+Este paso no usa Google Cloud: ni consola, ni facturación, ni CLI de la nube. Solo la API key.
 
-Hace falta **Python 3.11 o superior** (3.13 encaja con el otro taller) y **[uv](https://docs.astral.sh/uv/getting-started/installation/)**.
+## 1. Crea la carpeta del agente
 
-```bash
-python3 --version
-uv --version
-```
-
-Si `uv` no está:
-
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-En Windows (PowerShell):
-
-```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
-
-El proyecto que vamos a desplegar lo crea **agents-cli** (el mismo CLI de los pasos siguientes). Instálalo y compruébalo:
-
-```bash
-uvx google-agents-cli setup
-agents-cli info
-```
-
-## 2. Crea el proyecto
-
-Desde la carpeta donde quieras trabajar:
+Desde la carpeta donde quieras trabajar. Esto crea el código en tu disco, no un proyecto de Google Cloud:
 
 ```bash
 agents-cli create my-first-agent --prototype --yes -d agent_runtime
@@ -54,9 +28,9 @@ uv add requests
 - **`agents-cli install`**: crea el entorno con uv e instala lo declarado en `pyproject.toml`, incluido `google-adk`.
 - **`uv add requests`**: la tool de productos llama a HTTP con `requests`.
 
-Si el comando `create` ya te dejó un `app/agent.py`, no borres la carpeta: en el apartado 5 vas a sustituir el agente de ejemplo por el de este taller.
+Si el comando `create` ya te dejó un `app/agent.py`, no borres la carpeta: en el apartado 4 vas a sustituir el agente de ejemplo por el de este taller.
 
-## 3. Cómo está armado
+## 2. Cómo está armado
 
 Con `--prototype` el árbol queda así (el scaffold puede añadir `Dockerfile`, `.env.example` o `fast_api_app.py`; no hace falta tocarlos):
 
@@ -82,7 +56,7 @@ my-first-agent/
 | `pyproject.toml` | Dependencias. `google-adk` trae el comando `adk`. |
 | `.env` | Variables locales. No se sube a git. |
 
-## 4. El Agent, el modelo y las tools
+## 3. El Agent, el modelo y las tools
 
 El [Agent Development Kit](https://adk.dev/) no arma las llamadas al modelo a mano. Declaras un [`Agent`](https://adk.dev/get-started/python/) (el alias actual de `LlmAgent`) con nombre, modelo, instrucción y tools. La clase `Gemini` de `google.adk.models` es la forma actual de fijar el modelo y los reintentos; un string tipo `"gemini-flash-latest"` también vale. Este taller usa la misma forma que el scaffold de agents-cli.
 
@@ -98,7 +72,7 @@ Las tools son funciones Python normales. ADK lee el nombre, el docstring y los t
 
 `get_weather(city, unit)` devuelve un informe fijo. `get_products()` hace `GET` a `https://api.escuelajs.co/api/v1/products` y se queda solo con `title` y `price`.
 
-## 5. Deja el código del agente
+## 4. Deja el código del agente
 
 Crea `app/prompt.md` con el prompt del otro taller:
 
@@ -188,26 +162,25 @@ En `agents-cli-manifest.yaml`, deja `create_params.root_agent_name` en `root_age
 
 Si `from google.adk.apps import App` falla al ejecutar, el entorno tiene un `google-adk` anterior. Vuelve a correr `agents-cli install` en la raíz del proyecto para quedar en la versión actual.
 
-Si `agent.py` trae un bloque que fuerza Vertex con `google.auth.default()` y `os.environ["GOOGLE_GENAI_USE_VERTEXAI"]`, bórralo o déjalo comentado en este paso. En local vamos a usar la API key; el archivo `.env` manda.
+Si `agent.py` asigna `GOOGLE_GENAI_USE_ENTERPRISE` o `GOOGLE_GENAI_USE_VERTEXAI` en código, borra ese bloque. Este paso solo lee la API key del `.env`.
 
-## 6. Configura `.env` sin claves reales
+## 5. Pega la API key en `.env`
 
-En la raíz del proyecto (junto a `pyproject.toml`), crea o edita `.env`. **No pegues una API key de verdad en el taller, en un commit ni en un chat.** Crea la tuya en [Google AI Studio → API keys](https://aistudio.google.com/apikey) y escríbela solo en tu archivo local.
+En la raíz del proyecto (junto a `pyproject.toml`), crea o edita `.env` con la clave del paso anterior. **No la copies a este taller, a un commit ni a un chat.**
 
-Para desarrollar contra la API de Gemini (AI Studio), sin Agent Platform:
+Para Gemini vía AI Studio, sin Agent Platform:
 
 ```env
 GOOGLE_API_KEY=
 GOOGLE_GENAI_USE_ENTERPRISE=0
 ```
 
-- **`GOOGLE_API_KEY`**: la clave de AI Studio. Déjala vacía en cualquier ejemplo; el valor real vive solo en tu `.env`. `GEMINI_API_KEY` es el otro nombre que acepta el proyecto de agents-cli.
-- **`GOOGLE_GENAI_USE_ENTERPRISE=0`**: usa la API de Gemini con esa clave. El nombre anterior es `GOOGLE_GENAI_USE_VERTEXAI`. ADK 2.15 todavía lo lee, pero imprime `DeprecationWarning` y pide `GOOGLE_GENAI_USE_ENTERPRISE` ([Google Cloud en ADK](https://adk.dev/get-started/google-cloud/)).
-- Si el scaffold dejó `GOOGLE_GENAI_USE_ENTERPRISE=true` junto con `GOOGLE_CLOUD_PROJECT` y `GOOGLE_CLOUD_LOCATION`, coméntalos mientras pruebas con API key. Esas tres líneas son el modo de Agent Platform, y lo activarás en el paso siguiente.
+- **`GOOGLE_API_KEY`**: la clave de AI Studio del paso anterior. En el ejemplo queda vacía; el valor real vive solo en tu `.env`.
+- **`GOOGLE_GENAI_USE_ENTERPRISE=0`**: usa la API de Gemini con esa clave. Si el scaffold dejó `GOOGLE_GENAI_USE_ENTERPRISE=true` junto con `GOOGLE_CLOUD_PROJECT` y `GOOGLE_CLOUD_LOCATION`, coméntalos. Esas líneas son el modo de Agent Platform, y las activarás cuando toque desplegar.
 
 Confirma que `.env` está en `.gitignore`.
 
-## 7. Ejecútalo en local
+## 6. Ejecútalo en local
 
 Desde `my-first-agent`, con el entorno de uv (así usas el `adk` que instaló `google-adk`):
 
@@ -238,4 +211,4 @@ agents-cli playground
 
 Usa la URL que imprima (por defecto `http://127.0.0.1:8080`). Si cambia el prompt o una tool, reinicia el proceso.
 
-Cuando el agente responda en local, sigue con la **configuración de Agent Platform** en `.env`: hace falta antes de `agents-cli deploy`.
+Cuando el agente responda, el tramo local está listo. El siguiente paso crea el **proyecto de Google Cloud**: ahí empieza el despliegue.
