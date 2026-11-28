@@ -1,9 +1,9 @@
 ---
 title: '¡Gracias por completar el taller!'
 titleStep: 'Gracias'
-description: 'Resumen del recorrido de despliegue: de GCP a Agent Runtime e integración en producción con REST y microservicios.'
-order: 8
-prevStep: '07-consume-prod'
+description: 'Resumen del recorrido: de la arquitectura del deploy a Agent Runtime y al consumo en producción con REST y microservicios.'
+order: 10
+prevStep: '09-consume-prod'
 ---
 
 > ¡Felicitaciones! Has completado **Despliegue tu Agent**. Llevaste el agente — el mismo de [Tu primer Agent con Google ADK](/agent-adk/01-welcome), armado también en este taller — desde tu máquina local hasta **Agent Runtime** en la nube, con consumo REST e integración lista para microservicios.
@@ -23,6 +23,8 @@ En este taller desplegaste e integraste tu agente con:
 
 | Paso | Qué hiciste |
 |------|-------------|
+| **Bienvenida** | Viste el objetivo: publicar el agente y llamarlo desde otro servicio |
+| **Arquitectura** | Ubicaste el agente local, Agent Platform y Agent Runtime en el mapa |
 | **Proyecto GCP** | Creaste el proyecto, activaste facturación y las APIs de Agent Runtime |
 | **gcloud CLI** | Instalaste el CLI, iniciaste sesión, elegiste el proyecto y habilitaste las APIs |
 | **Agente local** | Dejaste el agente corriendo en tu máquina con `adk run` y `adk web` |

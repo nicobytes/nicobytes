@@ -103,4 +103,4 @@ Prueba ambos caminos:
 - *«¿Qué clima hace en Barcelona?»* → debería invocar `get_weather`.
 - *«¿Qué productos hay en la tienda?»* o *«Muéstrame precios de la tienda»* → debería invocar `get_products` y resumir títulos y precios como pirata.
 
-Con el agente funcionando en local con tools reales, has completado la parte principal de este taller. En el **siguiente paso** verás un resumen de lo que construiste y cómo continuar con **[Despliegue tu Agent](/agent-adk-deploy/01-google-project)** para publicarlo en Google Cloud.
+Con el agente funcionando en local con tools reales, has completado la parte principal de este taller. En el **siguiente paso** verás un resumen de lo que construiste y cómo continuar con **[Despliegue tu Agent](/agent-adk-deploy/01-welcome)** para publicarlo en Google Cloud.

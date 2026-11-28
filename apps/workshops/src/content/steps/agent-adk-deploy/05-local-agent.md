@@ -2,9 +2,9 @@
 title: 'Arma y ejecuta el agente en local'
 titleStep: 'Agente local'
 description: 'Recrea el agente del taller anterior, entiende su Agent, tools y variables de entorno, y pruébalo con adk run y adk web.'
-order: 3
-prevStep: '02-gcloud-cli'
-nextStep: '04-config'
+order: 5
+prevStep: '04-gcloud-cli'
+nextStep: '06-config'
 ---
 
 El despliegue publica un agente que ya existe en tu máquina. Es el que se construye en [Tu primer Agent con Google ADK](/agent-adk/01-welcome): un pirata con dos function tools, `get_weather` y `get_products`. Si ya lo tienes en `my-first-agent` y el playground responde, lee la estructura y salta al apartado 6 para dejar el `.env` de desarrollo local. Si entras solo a este taller, este paso lo genera desde cero.

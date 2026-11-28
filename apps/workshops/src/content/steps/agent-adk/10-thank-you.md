@@ -32,7 +32,7 @@ Al terminar este taller tienes un agente funcional con:
 
 ## ¿Qué sigue?
 
-¿Listo para llevar tu agente a producción? Continúa con el taller **[Despliegue tu Agent](/agent-adk-deploy/01-google-project)**: configura Google Cloud, publica en Agent Runtime y consúmelo vía REST API desde microservicios.
+¿Listo para llevar tu agente a producción? Continúa con el taller **[Despliegue tu Agent](/agent-adk-deploy/01-welcome)**: configura Google Cloud, publica en Agent Runtime y consúmelo vía REST API desde microservicios.
 
 También puedes explorar:
 

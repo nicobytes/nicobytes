@@ -23,4 +23,4 @@ En este codelab vas a construir un agente con el [Agent Development Kit (ADK)](h
 
 **Duración estimada:** 1 h
 
-> **¿Quieres desplegarlo en la nube?** Después de este taller puedes continuar con [Despliegue tu Agent](/agent-adk-deploy/01-google-project).
+> **¿Quieres desplegarlo en la nube?** Después de este taller puedes continuar con [Despliegue tu Agent](/agent-adk-deploy/01-welcome).

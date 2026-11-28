@@ -2,9 +2,9 @@
 title: 'Instala y configura gcloud CLI'
 titleStep: 'gcloud CLI'
 description: 'Instala el Google Cloud CLI en macOS, Linux y Windows, inicia sesión, elige el proyecto y habilita las APIs del despliegue.'
-order: 2
-prevStep: '01-google-project'
-nextStep: '03-local-agent'
+order: 4
+prevStep: '03-google-project'
+nextStep: '05-local-agent'
 ---
 
 En el paso anterior creaste tu **proyecto de GCP**. Ahora dejas la terminal lista: el **Google Cloud CLI** (`gcloud`) es lo que usan el resto de comandos de este taller (`gcloud config set project`, las credenciales ADC, `agents-cli deploy` y `gcloud auth print-access-token`).
