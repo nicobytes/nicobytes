@@ -6,11 +6,11 @@ order: 1
 nextStep: '02-gcloud-cli'
 ---
 
-> **Prerrequisito:** Este taller continúa el agente que construiste en [Tu primer Agent con Google ADK](/agent-adk/01-welcome). Debes tener el proyecto local con `get_weather`, `get_products` y el playground funcionando con API key de AI Studio.
+> **Prerrequisito:** Este taller se sigue solo. Si ya construiste el agente en [Tu primer Agent con Google ADK](/agent-adk/01-welcome), lo reutilizarás. Si no, más adelante vas a generarlo, entender su código y ejecutarlo en local antes de desplegarlo.
 
-Hasta ahora el agente corre en local con una **API key de AI Studio** (taller anterior). Para **desplegar** en Google Cloud necesitas un **proyecto de GCP**: el contenedor de recursos, facturación y permisos donde vivirá el agente en la nube.
+Para **desplegar** en Google Cloud necesitas un **proyecto de GCP**: el contenedor de recursos, facturación y permisos donde vivirá el agente en la nube.
 
-En este paso crearás (o elegirás) ese proyecto y habilitarás las APIs de **Agent Runtime**. En el siguiente paso instalarás **gcloud CLI** para autenticarte y conectar tu máquina con GCP.
+En este paso crearás (o elegirás) ese proyecto y habilitarás las APIs de **Agent Runtime** desde la consola. En el siguiente paso instalarás **gcloud CLI**, iniciarás sesión, elegirás este proyecto y habilitarás las mismas APIs desde la terminal.
 
 ## 1. Crea (o elige) un proyecto en Google Cloud
 
@@ -39,4 +39,4 @@ Con el proyecto creado y seleccionado en la consola, debes activar las APIs que 
 
 ![Modal para habilitar las APIs requeridas de Agent Platform](/images/adk/enable.png)
 
-La activación puede tardar unos minutos. Cuando termine, la página de **Deployments on Agent Runtime** quedará disponible y podrás continuar con la instalación de **gcloud CLI** en el siguiente paso.
+La activación puede tardar unos minutos. Cuando termine, la página de **Deployments on Agent Runtime** quedará disponible. En el siguiente paso instalarás **gcloud CLI** y, desde la terminal, confirmarás que esas APIs siguen habilitadas.
