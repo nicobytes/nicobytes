@@ -111,7 +111,7 @@ if __name__ == "__main__":
     main()
 ```
 
-Prueba preguntas que usen tus tools (clima, productos, etc.) para confirmar que el agente remoto se comporta igual que en el playground.
+La pregunta del ejemplo debe llamar a `get_weather` y la respuesta tiene que llegar en español, igual que en el playground. Para la otra tool, cambia el mensaje a *«¿Qué hora es en San Francisco?»*.
 
 ## 3. Errores frecuentes
 

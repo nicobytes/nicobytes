@@ -68,12 +68,12 @@ curl --location "https://${DEPLOY_REGION}-aiplatform.googleapis.com/v1/projects/
     "input": {
       "user_id": "u_123",
       "session_id": "mysession123",
-      "message": "Hola, ¿cómo estás?"
+      "message": "¿Qué clima hace en Madrid?"
     }
   }'
 ```
 
-Deberías ver fragmentos de la respuesta del agente en la terminal. Prueba preguntas que usen tus tools (clima, productos, etc.) para comprobar que el despliegue conserva el comportamiento del playground.
+Deberías ver fragmentos de la respuesta en la terminal, en español. Esa pregunta debe llamar a `get_weather`. Prueba también *«¿Qué hora es en San Francisco?»* para `get_current_time`. El despliegue tiene que conservar el mismo comportamiento que el playground.
 
 ## 4. Errores frecuentes
 
