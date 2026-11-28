@@ -58,33 +58,25 @@ No tiene parámetros: el modelo la invoca sin argumentos cuando el usuario pide 
 
 ## 3. Regístrala en el agente
 
-Pasa **ambas** tools en `tools=[...]`:
+Suma `get_products` a la lista que ya trae el scaffold. No quites `get_weather` ni `get_current_time`, y no cambies `name` ni el modelo:
 
 ```python
-root_agent = Agent(
-    name="root_agent",
-    model=Gemini(
-        model="gemini-flash-latest",
-        retry_options=types.HttpRetryOptions(attempts=3),
-    ),
-    instruction=instruction_text,
-    tools=[get_weather, get_products],
-)
+    tools=[get_weather, get_current_time, get_products],
 ```
 
-ADK expone las dos function tools al modelo; elegirá cuál usar según la pregunta del usuario.
+ADK expone las tres function tools al modelo; elegirá cuál usar según la pregunta del usuario.
 
-## 4. Actualiza `prompt.md`
+## 4. Actualiza la instrucción
 
-En la sección `## Rules`, deja las reglas del clima y añade la de productos:
+En la sección `## Rules` del `instruction` de `app/agent.py`, deja la regla del clima y añade la de productos:
 
-````markdown
+```text
 ## Rules
 
 - No uses emojis.
-- Usa la herramienta `get_weather` para obtener el clima de la ciudad que el usuario te pida.
+- Usa la herramienta `get_weather` para obtener el clima del lugar que el usuario te pida.
 - Usa la herramienta `get_products` para obtener los productos de la tienda.
-````
+```
 
 Sin la regla de `get_products`, el modelo podría inventar precios en lugar de llamar a la API.
 
@@ -100,7 +92,7 @@ agents-cli playground
 
 Prueba ambos caminos:
 
-- *«¿Qué clima hace en Barcelona?»* → debería invocar `get_weather`.
+- *«¿Qué clima hace en Barcelona?»* → debería invocar `get_weather` con `query`.
 - *«¿Qué productos hay en la tienda?»* o *«Muéstrame precios de la tienda»* → debería invocar `get_products` y resumir títulos y precios como pirata.
 
-Con el agente funcionando en local con tools reales, has completado la parte principal de este taller. En el **siguiente paso** verás un resumen de lo que construiste y cómo continuar con **[Despliegue tu Agent](/agent-adk-deploy/01-welcome)** para publicarlo en Google Cloud.
+Con el agente funcionando en local con tools reales, has completado la parte principal de este taller. En el **siguiente paso** verás un resumen de lo que construiste y cómo continuar con **[Despliega tu agente usando Agent runtime](/agent-adk-deploy/01-welcome)** para publicarlo en Google Cloud.

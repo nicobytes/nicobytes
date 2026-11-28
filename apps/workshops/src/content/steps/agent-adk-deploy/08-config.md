@@ -67,7 +67,7 @@ En local comentaste las tres líneas de Google Cloud y dejaste `GEMINI_API_KEY` 
 
 # Gemini platform configuration (default)
 GOOGLE_GENAI_USE_ENTERPRISE=true
-GOOGLE_CLOUD_PROJECT=my-project
+GOOGLE_CLOUD_PROJECT=your-gcp-project-id
 GOOGLE_CLOUD_LOCATION=global
 
 # Alternatively, for Gemini API via Google AI Studio,
@@ -75,7 +75,7 @@ GOOGLE_CLOUD_LOCATION=global
 # GEMINI_API_KEY=your-api-key-here
 ```
 
-Sustituye `my-project` por el **Project ID** del paso 6. La clave queda comentada: no hace falta pegarla y no debe viajar al deploy.
+Sustituye `your-gcp-project-id` (el marcador que dejó `agents-cli`) por el **Project ID** del paso 6. La clave queda comentada: no hace falta pegarla y no debe viajar al deploy.
 
 - **`GOOGLE_GENAI_USE_ENTERPRISE=true`**: el agente usa Agent Platform con las credenciales de GCP.
 - **`GOOGLE_CLOUD_PROJECT`**: el mismo Project ID del paso 6.
@@ -92,7 +92,7 @@ Son dos cosas distintas:
 
 Usa **`GOOGLE_CLOUD_LOCATION=global`** porque los modelos más recientes de Gemini (previews y versiones nuevas) solo están disponibles en el endpoint **global**. Si pones una región concreta como `us-east1`, el agente puede fallar al invocar un modelo que no existe en esa ubicación.
 
-La región donde se despliega el contenedor o servicio la elige `agents-cli deploy` en el paso siguiente y **no tiene por qué coincidir** con `global`. Tu app puede correr en `us-central1` y, a la vez, llamar a Gemini por el endpoint global.
+La región del servicio ya quedó en el manifiesto (`region: us-east1`, el default de `agents-cli create`) y **no tiene por qué coincidir** con `global`. El agente puede desplegarse en `us-east1` y, a la vez, llamar a Gemini por el endpoint global.
 
 Consulta la [matriz de disponibilidad de modelos por región](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations?hl=es-419#united-states) en la documentación de Google Cloud. Verás que los modelos preview (por ejemplo Gemini 3.x) no tienen checkmarks en regiones como `us-central1` o `us-east1`, mientras que los modelos estables de la serie 2.5 sí aparecen en varias regiones de Estados Unidos:
 
@@ -100,25 +100,9 @@ Consulta la [matriz de disponibilidad de modelos por región](https://docs.cloud
 
 Lo importante para Agent Platform son el proyecto, `GOOGLE_CLOUD_LOCATION=global` y `GOOGLE_GENAI_USE_ENTERPRISE=true`, con `GEMINI_API_KEY` comentada.
 
-## 4. Limpia `app/agent.py`
+El `app/agent.py` que generó el comando no asigna estas variables en código. No lo toques en este paso: con el `.env` y las credenciales de `gcloud` basta.
 
-Si `app/agent.py` todavía fuerza Agent Platform desde código, ese bloque sobra: el `.env` ya lo hace. **Elimínalo por completo** (no lo descomentes).
-
-El fragmento a quitar es este:
-
-```python
-import os
-import google.auth
-
-_, project_id = google.auth.default()
-os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
-os.environ["GOOGLE_CLOUD_LOCATION"] = "global"
-os.environ["GOOGLE_GENAI_USE_ENTERPRISE"] = "true"
-```
-
-Si lo tenías entre comillas triples (`""" ... """`), borra todo el bloque, incluidas las comillas. Así el agente leerá solo las variables de `.env` y las credenciales de `gcloud`.
-
-## 5. Prueba en local con Vertex
+## 4. Prueba en local con Vertex
 
 Antes de subir a la nube, valida que el agente arranca con la nueva configuración:
 

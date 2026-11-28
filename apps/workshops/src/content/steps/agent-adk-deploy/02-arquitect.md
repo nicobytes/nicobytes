@@ -15,9 +15,9 @@ Antes de crear el proyecto en Google Cloud, mira el mismo mapa del taller anteri
 
 - **Usuario y Client** — quien pregunta y la interfaz. En local es el playground (`adk web` o `agents-cli playground`). En producción es tu app, un `curl` o un microservicio.
 - **Deployment** — donde corre el agente. En este taller es **Agent Runtime** (el recurso que la consola y la API siguen llamando Reasoning Engine). Cloud Run y GKE son otras opciones del diagrama; no las usamos hoy.
-- **Agent Orchestration** — la lógica con [ADK](https://adk.dev/): el `Agent`, el prompt y las tools (`get_weather`, `get_products`). Ese código sale de tu máquina dentro del despliegue.
+- **Agent Orchestration** — la lógica con [ADK](https://adk.dev/): el `Agent`, el prompt de pirata y las tools del scaffold (`get_weather`, `get_current_time`). Ese código sale de tu máquina dentro del despliegue.
 - **LLMs** — **Gemini**. En local puedes llamarlo con una API key de AI Studio. Para el deploy, el agente lo llama por **Agent Platform** (antes Vertex AI), con el endpoint `global`.
-- **Evaluation, IaC, CI/CD, observabilidad y data** — calidad, Terraform, pipelines, trazas y RAG. El diagrama los incluye. Este taller no los configura: el proyecto va en modo prototype y el deploy lo hace `agents-cli`.
+- **Evaluation, IaC, CI/CD, observabilidad y data** — calidad, Terraform, pipelines, trazas y RAG. El diagrama los incluye. El `create` de este taller lleva `--prototype` (sin CI/CD) y `-d agent_runtime`: eso deja archivos de Terraform en `deployment/`, pero no los aplicas a mano. El deploy lo hace `agents-cli deploy`.
 
 ## El camino de este taller
 
@@ -25,7 +25,7 @@ Son tres sitios distintos. Conviene no mezclarlos:
 
 | Dónde | Qué corre | Cómo lo pruebas |
 | --- | --- | --- |
-| **Tu máquina** | El proceso de ADK lee `app/agent.py` y llama a Gemini | `adk run`, `adk web` o `agents-cli playground` |
+| **Tu máquina** | El proceso de ADK lee `app/agent.py` y llama a Gemini | `agents-cli playground` (también `uv run adk run` y `uv run adk web`) |
 | **Agent Platform** | Solo el modelo. No es el sitio donde vive tu app | `GOOGLE_CLOUD_LOCATION=global` en `.env` |
 | **Agent Runtime** | Tu agente ya empaquetado, en una región concreta (por ejemplo `us-east1`) | Consola, y luego la REST API |
 

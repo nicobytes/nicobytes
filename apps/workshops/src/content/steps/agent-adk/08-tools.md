@@ -1,13 +1,13 @@
 ---
-title: 'Añade tools a tu agente'
+title: 'La tool de clima del scaffold'
 titleStep: 'Herramientas'
-description: 'Define una function tool con Python, regístrala en el agente y actualiza el prompt para que sepa cuándo usarla.'
+description: 'Lee get_weather, la tool de clima que ya genera agents-cli, y dile a la instrucción cuándo usarla.'
 order: 8
 prevStep: '07-system-prompt'
 nextStep: '09-tool-api'
 ---
 
-Hasta ahora el agente solo conversa. Para que **haga cosas** — consultar datos, llamar APIs, ejecutar lógica propia — ADK usa **function tools**: funciones Python que el modelo puede invocar cuando lo necesite.
+El agente ya puede **hacer cosas**: el comando dejó dos function tools en `app/agent.py`. Este paso se queda con la de clima. No pegues otra función encima.
 
 ## 1. Qué es una function tool
 
@@ -15,52 +15,49 @@ Una [function tool](https://adk.dev/tools-custom/function-tools/) es una funció
 
 Pasas la función directamente en `tools=[...]`; el framework la envuelve como `FunctionTool` automáticamente.
 
-## 2. Define `get_weather`
+## 2. La función que ya está
 
-En `app/agent.py`, añade la función **antes** de crear el agente:
+`get_weather` recibe un solo argumento, `query`, y devuelve un texto simulado. San Francisco sale nublado; cualquier otro lugar, soleado:
 
 ```python
-def get_weather(city: str, unit: str):
-    """
-    Retrieves the weather for a city in the specified unit.
+def get_weather(query: str) -> str:
+    """Simulates a web search. Use it get information on weather.
 
     Args:
-        city (str): The city name.
-        unit (str): The temperature unit, either 'Celsius' or 'Fahrenheit'.
+        query: A string containing the location to get weather information for.
+
+    Returns:
+        A string with the simulated weather information for the queried location.
     """
-    return {"status": "success", "report": f"Weather for {city} is sunny."}
+    if "sf" in query.lower() or "san francisco" in query.lower():
+        return "It's 60 degrees and foggy."
+    return "It's 90 degrees and sunny."
 ```
 
-El docstring no es decoración: ADK lo usa para describir la tool al modelo. `city` y `unit` son obligatorios (tienen type hint pero no valor por defecto).
+El docstring no es decoración: ADK lo usa para describir la tool al modelo. No la reescribas con `city` y `unit`: esa firma ya no es la del template.
 
-> **Nota:** Aquí devolvemos datos simulados. En un agente real, esta función llamaría a una API de clima.
+> **Nota:** Los datos son simulados. En un agente real, esta función llamaría a una API de clima.
 
-## 3. Regístrala en el agente
+## 3. Ya está registrada
 
-Añade `tools=[get_weather]` al `Agent`:
+En el `Agent` la lista es esta. No la sustituyas por `tools=[get_weather]` solo: perderías `get_current_time`.
 
 ```python
-root_agent = Agent(
-    name="root_agent",
-    model=Gemini(
-        model="gemini-flash-latest",
-        retry_options=types.HttpRetryOptions(attempts=3),
-    ),
-    instruction=instruction_text,
-    tools=[get_weather],
-)
+    tools=[get_weather, get_current_time],
 ```
 
-## 4. Actualiza `prompt.md`
+`name` sigue en `my_first_agent` y el modelo en `gemini-3.8-flash`.
 
-El modelo sabe que la tool existe, pero el **prompt** le dice cuándo usarla. En la sección `## Rules`, añade la regla del clima:
+## 4. Dile a la instrucción cuándo usarla
 
-````markdown
+El modelo sabe que la tool existe, pero el **instruction** le dice cuándo usarla. En la sección `## Rules` del string que pegaste en el paso anterior, añade la regla del clima:
+
+```text
 ## Rules
 
 - No uses emojis.
-- Usa la herramienta `get_weather` para obtener el clima de la ciudad que el usuario te pida.
-````
+- Usa la herramienta `get_weather` para obtener el clima del lugar que el usuario te pida.
+```
 
 Sin esta regla, el agente podría inventar el clima en lugar de llamar a la tool.
 
@@ -70,9 +67,9 @@ Sin esta regla, el agente podría inventar el clima en lugar de llamar a la tool
 agents-cli playground
 ```
 
-Pregúntale algo como *«¿Qué clima hace en Madrid?»*. Deberías ver en las trazas que el agente invoca `get_weather` con `city` y `unit`, y te responde como pirata usando el resultado.
+Pregúntale *«¿Qué clima hace en Madrid?»*. En las trazas debería invocar `get_weather` con `query` (no con `city` ni `unit`) y responder como pirata. Madrid cae en el caso soleado. *«¿Qué clima hace en San Francisco?»* cae en el caso de niebla.
 
-Si cambias la tool o el prompt, reinicia el playground (`Ctrl+C` y vuelve a lanzarlo).
+Si cambias la instrucción, reinicia el proceso (`Ctrl+C` y vuelve a lanzarlo). También vale `uv run adk web app --port 8000`.
 
 ![ADK Dev UI mostrando la traza de invocación de get_weather en el playground](/images/adk/tool.png)
 

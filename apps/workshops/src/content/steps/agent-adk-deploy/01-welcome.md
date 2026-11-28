@@ -1,17 +1,17 @@
 ---
 titleStep: 'Bienvenida'
-title: '¡Bienvenido a Despliegue tu Agent!'
+title: '¡Bienvenido a Despliega tu agente usando Agent runtime!'
 description: 'Introducción al taller: publicarás un agente ADK en Agent Runtime y lo consumirás por REST desde curl y un microservicio Python.'
 order: 1
 nextStep: '02-arquitect'
 ---
 
-En este codelab vas a **publicar** un agente hecho con el [Agent Development Kit (ADK)](https://adk.dev/). El agente es el mismo de [Tu primer Agent con Google ADK](/agent-adk/01-welcome): un pirata con `get_weather` y `get_products`. Aquí no lo diseñas desde cero. Lo dejas corriendo en tu máquina, lo subes a **Agent Runtime** en Google Cloud y lo llamas desde fuera, como lo haría otro servicio.
+En este codelab vas a **publicar** un agente hecho con el [Agent Development Kit (ADK)](https://adk.dev/). El personaje es el de [Tu primer Agent con Google ADK](/agent-adk/01-welcome): un pirata con el mismo workflow de preguntas. El código lo genera `agents-cli` y ya incluye `get_weather` y `get_current_time`; aquí solo cambias la instrucción. Lo dejas corriendo en tu máquina, lo subes a **Agent Runtime** en Google Cloud y lo llamas desde fuera, como lo haría otro servicio.
 
 ## Qué vas a hacer
 
 - Dejar el entorno listo (Python, uv, agents-cli) y una **API key de AI Studio**
-- Armar (o reutilizar) el agente y probarlo en local con `adk run` y `adk web`, sin Google Cloud
+- Crear el agente con `agents-cli`, ajustar la instrucción y probarlo en local con `agents-cli playground`, sin Google Cloud
 - Recién entonces: crear el proyecto, instalar **gcloud** y habilitar las APIs
 - Desplegarlo con `agents-cli deploy`
 - Consumirlo por **REST**: primero con un token de tu usuario y después desde un cliente Python con cuenta de servicio
@@ -33,4 +33,4 @@ Está pensado para desarrolladores de nivel intermedio que ya armaron (o van a a
 
 **Duración estimada:** 2 h
 
-> **¿Aún no tienes el agente?** Puedes hacer antes [Tu primer Agent con Google ADK](/agent-adk/01-welcome), o saltar a ese código cuando este taller te lo pida. El siguiente paso es el mapa: de tu máquina a Agent Runtime y, desde ahí, a quien lo consume en producción.
+> **¿Aún no tienes el agente?** Puedes hacer antes [Tu primer Agent con Google ADK](/agent-adk/01-welcome), o generarlo en el paso de agente local: el comando deja las tools y tú pegas el prompt de pirata. El siguiente paso es el mapa: de tu máquina a Agent Runtime y, desde ahí, a quien lo consume en producción.

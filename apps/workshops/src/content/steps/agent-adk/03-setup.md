@@ -11,7 +11,7 @@ En este paso preparas tu máquina local con las herramientas base del codelab: *
 
 ## Requisitos
 
-- **Python 3.13** (o la versión que indique el taller)
+- **Python 3.13** (3.11 o 3.12 también sirven: el proyecto pide `>=3.11,<3.14`)
 - **[uv](https://docs.astral.sh/uv/)** para instalar paquetes y gestionar el entorno virtual del proyecto
 
 Usamos **uv** porque es rápido, unifica dependencias y entornos virtuales, y evita pelear con `pip` y `venv` por separado.
@@ -26,7 +26,7 @@ En tu terminal:
 python3 --version
 ```
 
-Deberías ver **Python 3.13.x** (o la versión mínima indicada en el taller). Si no lo tienes instalado, descárgalo desde [python.org](https://www.python.org/downloads/) o usa el gestor de paquetes de tu sistema operativo.
+Deberías ver **Python 3.13.x** (o 3.11 / 3.12). Si no lo tienes instalado, descárgalo desde [python.org](https://www.python.org/downloads/) o usa el gestor de paquetes de tu sistema operativo.
 
 ## 2. Comprueba si ya tienes uv
 

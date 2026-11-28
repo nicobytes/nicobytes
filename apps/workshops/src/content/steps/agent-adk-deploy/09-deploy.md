@@ -7,21 +7,27 @@ prevStep: '08-config'
 nextStep: '10-consume'
 ---
 
-En el paso anterior dejaste **Vertex AI configurado** en `.env`, limpiaste `app/agent.py` y comprobaste el agente en el **playground**. Ahora lo publicas en tu proyecto de GCP con `agents-cli deploy`.
+En el paso anterior dejaste **Agent Platform** configurado en `.env` y comprobaste el agente en el **playground**. Ahora lo publicas con el comando que documenta el propio scaffold.
 
 ## 1. Despliega el agente
 
-Desde la raíz del proyecto, indica el **mismo Project ID** que anotaste en el paso 6 y que tienes en `.env` (`GOOGLE_CLOUD_PROJECT`):
+Desde la raíz de `my-first-agent`. El `-d agent_runtime` del paso 5 ya dejó `deployment_target: agent_runtime` y `region: us-east1` en `agents-cli-manifest.yaml`, así que no vuelvas a pasar `-d`. El Project ID sale de `gcloud` (paso 8) y de `GOOGLE_CLOUD_PROJECT` en `.env`:
+
+```bash
+agents-cli deploy
+```
+
+Si quieres forzar el proyecto en el propio comando, vale lo mismo:
 
 ```bash
 agents-cli deploy --project TU_PROJECT_ID
 ```
 
-Sustituye `TU_PROJECT_ID` por tu Project ID real.
+Sustituye `TU_PROJECT_ID` por el Project ID del paso 6. La región del manifiesto es `us-east1`; `--region` la cambia, pero no hace falta en este taller. `GOOGLE_CLOUD_LOCATION=global` sigue siendo solo el endpoint del modelo, no esta región.
 
 > **⏱ La primera vez tarda:** crear el agente en **Agent Runtime** suele llevar **entre 5 y 10 minutos** (empaquetado del código, imagen, reasoning engine, etc.). Es normal que la terminal parezca “quieto” un rato. **No cierres la terminal** hasta ver `✅ Deployment successful!` o un mensaje claro de error.
 
-El comando prepara la infraestructura en ese proyecto de GCP (según la plantilla del proyecto) y publica el agente.
+El comando publica el agente en Agent Runtime de ese proyecto. La carpeta `deployment/` ya vino con el `create`; no hace falta un `terraform apply`.
 
 > **Importante:** El despliegue crea y usa recursos facturables en Google Cloud. Revisa que la **facturación** esté activa en el proyecto y que entiendas los costos asociados a Agent Runtime.
 

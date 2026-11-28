@@ -19,24 +19,24 @@ Entra en [Google AI Studio → API keys](https://aistudio.google.com/apikey) y g
 
 ## 2. Configura el archivo `.env`
 
-En la raíz de tu proyecto (junto a `pyproject.toml`), crea o edita el archivo `.env` con estas variables:
+`agents-cli` ya dejó un `.env` en la raíz (junto a `pyproject.toml`), en modo Google Cloud: tres líneas activas, el proyecto en el marcador `your-gcp-project-id` y `GEMINI_API_KEY` comentada. No inventes otras variables. Comenta esas tres líneas y descomenta la clave. Debe quedar así. **No copies una clave real a este taller, a un commit ni a un chat.**
 
 ```env
 # Local development configuration
 # For deployment, these are set via Terraform / the deploy command.
 
-# Vertex AI Configuration (default)
-#GOOGLE_GENAI_USE_VERTEXAI=true
-#GOOGLE_CLOUD_PROJECT=gen-lang-client-0411397838
+# Gemini platform configuration (default)
+#GOOGLE_GENAI_USE_ENTERPRISE=true
+#GOOGLE_CLOUD_PROJECT=your-gcp-project-id
 #GOOGLE_CLOUD_LOCATION=global
 
 # Alternatively, for Gemini API via Google AI Studio,
 # comment out the three lines above and uncomment:
-GEMINI_API_KEY=
+GEMINI_API_KEY=your-api-key-here
 ```
 
-- **`GOOGLE_API_KEY`**: la clave que acabas de generar en AI Studio.
-- **`GOOGLE_GENAI_USE_VERTEXAI=0`**: indica al proyecto que use la API de AI Studio en lugar de Vertex AI.
+- **`GEMINI_API_KEY`**: la clave que acabas de generar en AI Studio. `your-api-key-here` es solo el hueco.
+- Las tres líneas de arriba, comentadas, son el modo Agent Platform. Mientras lleven `#`, el agente no las usa. `your-gcp-project-id` es el marcador del propio scaffold, no un proyecto real.
 
 Comprueba que `.env` esté listado en `.gitignore` para que no se suba a GitHub por accidente.
 
@@ -52,7 +52,7 @@ Una key filtrada puede generar consumo inesperado en tu cuenta. En mi caso, una 
 
 Despues de muchos emails y gracias al programa del Google Dev Expert, la factura fue reembolsada. Pero fue el error mas tonto y facil de cometer.
 
-En GitHub es fácil encontrar keys filtradas; por ejemplo, [búsquedas por `GOOGLE_API_KEY`](https://github.com/search?q=GOOGLE_API_KEY&type=code):
+En GitHub es fácil encontrar keys filtradas; por ejemplo, [búsquedas por `GEMINI_API_KEY`](https://github.com/search?q=GEMINI_API_KEY&type=code):
 
 ![Resultados de búsqueda en GitHub con API keys expuestas](/images/adk/github.png)
 
@@ -60,13 +60,22 @@ Si crees que una key se filtró, **revócala de inmediato** en AI Studio y gener
 
 ## 4. Ejecuta el playground
 
-Con la API key en `.env` y el bloque de Vertex AI comentado, vuelve a lanzar el playground:
+Con la API key en `.env` y las tres líneas de Google Cloud comentadas, vuelve a lanzar el agente. El comando del propio proyecto:
 
 ```bash
 agents-cli playground
 ```
 
-Si todo está bien configurado, el comando abrirá el **ADK Dev UI** en el navegador (por defecto en `http://127.0.0.1:8000`) sin el error de `RefreshError` de Google Auth.
+Abre la URL que imprima (por defecto `http://127.0.0.1:8080`). No debería aparecer el `RefreshError` de Google Auth.
+
+Lo mismo con el CLI de ADK:
+
+```bash
+uv run adk run app
+uv run adk web app --port 8000
+```
+
+`adk run` es una pregunta en la terminal (sales con `exit`). `adk web` abre `http://127.0.0.1:8000`. Los dos leen la carpeta `app`.
 
 ## 5. Envía tu primer mensaje
 

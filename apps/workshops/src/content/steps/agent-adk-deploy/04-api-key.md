@@ -27,7 +27,7 @@ Entra en [Google AI Studio → API keys](https://aistudio.google.com/apikey) y g
 
 # Gemini platform configuration (default)
 #GOOGLE_GENAI_USE_ENTERPRISE=true
-#GOOGLE_CLOUD_PROJECT=my-project
+#GOOGLE_CLOUD_PROJECT=your-gcp-project-id
 #GOOGLE_CLOUD_LOCATION=global
 
 # Alternatively, for Gemini API via Google AI Studio,
@@ -35,7 +35,7 @@ Entra en [Google AI Studio → API keys](https://aistudio.google.com/apikey) y g
 GEMINI_API_KEY=your-api-key-here
 ```
 
-`your-api-key-here` es un marcador. La clave real la escribes solo en tu archivo, en el próximo paso. `my-project` tampoco es un proyecto de verdad: mientras esas tres líneas sigan comentadas, no se usan.
+`your-api-key-here` es un marcador. La clave real la escribes solo en tu archivo, en el próximo paso. `your-gcp-project-id` es el marcador que escribe el propio `agents-cli`; mientras esas tres líneas sigan comentadas, no se usan.
 
 No hace falta `gcloud` para esta prueba.
 
@@ -57,4 +57,4 @@ En GitHub es fácil encontrar keys filtradas; por ejemplo, [búsquedas por `GEMI
 
 Si crees que una key se filtró, **revócala de inmediato** en AI Studio y genera una nueva.
 
-En el siguiente paso crearás `my-first-agent`, pegarás la clave en `.env` y lo correrás con `adk run` y `adk web`.
+En el siguiente paso crearás `my-first-agent`, pegarás la clave en `.env` y lo correrás con `agents-cli playground`.

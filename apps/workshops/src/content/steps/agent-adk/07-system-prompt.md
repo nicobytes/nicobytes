@@ -1,30 +1,30 @@
 ---
 title: 'Define el system prompt de tu agente'
 titleStep: 'System prompt'
-description: 'Separa el system prompt en un archivo prompt.md con rol, reglas y workflow, y cárgalo desde agent.py con pathlib.'
+description: 'Sustituye la instrucción del scaffold por un prompt con rol, reglas y workflow, dentro de app/agent.py.'
 order: 7
 prevStep: '06-google-adk'
 nextStep: '08-tools'
 ---
 
-El `instruction` inline sirve para probar, pero enseguida se vuelve incómodo. La solución: **un archivo aparte** (`prompt.md`) con estructura clara, cargado desde Python.
+La frase del paso anterior alcanza para probar el tono. Para un agente de verdad conviene un texto con **rol, reglas y flujo**. El scaffold no trae `prompt.md`: ese texto sigue en `instruction`, dentro de `app/agent.py`.
 
-## 1. Por qué separar el prompt del código
+## 1. Qué va en la instrucción
 
-| En `agent.py` (inline) | En `prompt.md` (archivo) |
-|------------------------|--------------------------|
-| Mezcla lógica y contenido | Código limpio; el prompt es solo texto |
-| Difícil de revisar en PRs | Cambios de comportamiento visibles de un vistazo |
-| Escapar comillas y saltos de línea | Markdown legible, sin escapes raros |
+| Pieza | Para qué |
+| --- | --- |
+| **Role** | Quién es y cómo habla |
+| **Rules** | Límites concretos (emojis, cuándo usar una tool) |
+| **Workflow** | El orden de la conversación |
 
-En ADK el campo sigue llamándose **`instruction`**, pero el valor puede venir de cualquier fuente: un archivo, una base de datos o un builder. Aquí usamos un `.md` junto al agente.
+ADK no interpreta esos encabezados de forma especial; el modelo los lee como texto. El campo sigue llamándose **`instruction`**.
 
-## 2. Crea `app/prompt.md`
+## 2. Sustituye la instrucción
 
-Junto a `agent.py`, crea el archivo con esta estructura (seguimos con el pirata del paso anterior):
+En `app/agent.py`, cambia solo el string de `instruction`. No toques `name`, `model`, `tools` ni `app`, y no crees otro archivo:
 
-````markdown
-## Role
+```python
+    instruction="""## Role
 
 Responde siempre como un pirata. Usa expresiones náuticas y un tono divertido.
 
@@ -44,32 +44,10 @@ Responde siempre como un pirata. Usa expresiones náuticas y un tono divertido.
 8. Pregunta al usuario su comida favorita.
 9. Pregunta al usuario su bebida favorita.
 10. Pregunta al usuario su libro favorito.
-````
-
-ADK no interpreta esos encabezados de forma especial; el modelo los lee como texto. Lo que importa es tener **rol, reglas y flujo** separados.
-
-## 3. Carga el prompt en `agent.py`
-
-Sustituye el `instruction="..."` por la lectura del archivo:
-
-```python
-import pathlib
-
-agent_root = pathlib.Path(__file__).parent
-instruction_path = agent_root / "prompt.md"
-instruction_text = instruction_path.read_text(encoding="utf-8").strip()
-
-root_agent = Agent(
-    name="root_agent",
-    model=Gemini(
-        model="gemini-flash-latest",
-        retry_options=types.HttpRetryOptions(attempts=3),
-    ),
-    instruction=instruction_text,
-)
+""",
 ```
 
-## 4. Prueba
+## 3. Prueba
 
 ```bash
 agents-cli playground
@@ -77,6 +55,6 @@ agents-cli playground
 
 Saluda con *«Ahoy!»*. Debería hablar como pirata, sin emojis, y seguir el workflow preguntándote nombre, edad, ciudad… en orden.
 
-Si cambias `prompt.md`, reinicia el playground (`Ctrl+C` y vuelve a lanzarlo).
+Si cambias la instrucción, reinicia el proceso (`Ctrl+C` y vuelve a lanzarlo). También vale `uv run adk web app --port 8000`.
 
-En el siguiente paso añadirás **tools** al agente.
+En el siguiente paso miramos la tool de clima que **ya está** en el archivo.
