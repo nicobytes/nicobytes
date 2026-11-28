@@ -162,21 +162,29 @@ En `agents-cli-manifest.yaml`, deja `create_params.root_agent_name` en `root_age
 
 Si `from google.adk.apps import App` falla al ejecutar, el entorno tiene un `google-adk` anterior. Vuelve a correr `agents-cli install` en la raíz del proyecto para quedar en la versión actual.
 
-Si `agent.py` asigna `GOOGLE_GENAI_USE_ENTERPRISE` o `GOOGLE_GENAI_USE_VERTEXAI` en código, borra ese bloque. Este paso solo lee la API key del `.env`.
+Si `agent.py` asigna a mano las variables de entorno de Gemini, borra ese bloque. Este paso solo lee el `.env`.
 
 ## 5. Pega la API key en `.env`
 
-En la raíz del proyecto (junto a `pyproject.toml`), crea o edita `.env` con la clave del paso anterior. **No la copies a este taller, a un commit ni a un chat.**
+`agents-cli` deja el `.env` en modo Google Cloud: tres líneas activas y `GEMINI_API_KEY` comentada. Para AI Studio haz lo contrario. Comenta esas tres líneas y descomenta la clave. No cambies los nombres.
 
-Para Gemini vía AI Studio, sin Agent Platform:
+En la raíz del proyecto (junto a `pyproject.toml`) debe quedar así. **No copies una clave real a este taller, a un commit ni a un chat.** Sustituye el marcador por la clave del paso anterior:
 
 ```env
-GOOGLE_API_KEY=
-GOOGLE_GENAI_USE_ENTERPRISE=0
+# Local development configuration
+# For deployment, these are set via Terraform / the deploy command.
+
+# Gemini platform configuration (default)
+#GOOGLE_GENAI_USE_ENTERPRISE=true
+#GOOGLE_CLOUD_PROJECT=my-project
+#GOOGLE_CLOUD_LOCATION=global
+
+# Alternatively, for Gemini API via Google AI Studio,
+# comment out the three lines above and uncomment:
+GEMINI_API_KEY=your-api-key-here
 ```
 
-- **`GOOGLE_API_KEY`**: la clave de AI Studio del paso anterior. En el ejemplo queda vacía; el valor real vive solo en tu `.env`.
-- **`GOOGLE_GENAI_USE_ENTERPRISE=0`**: usa la API de Gemini con esa clave. Si el scaffold dejó `GOOGLE_GENAI_USE_ENTERPRISE=true` junto con `GOOGLE_CLOUD_PROJECT` y `GOOGLE_CLOUD_LOCATION`, coméntalos. Esas líneas son el modo de Agent Platform, y las activarás cuando toque desplegar.
+`your-api-key-here` no es una clave: es el hueco donde va la tuya. `my-project` es un nombre genérico; al estar comentado, no apunta a ningún proyecto.
 
 Confirma que `.env` está en `.gitignore`.
 

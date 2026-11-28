@@ -19,19 +19,25 @@ Entra en [Google AI Studio → API keys](https://aistudio.google.com/apikey) y g
 
 ## 2. Cómo va a quedar el `.env`
 
-El proyecto todavía no existe: lo creas en el paso siguiente y ahí pegas este archivo, en la raíz, junto a `pyproject.toml`. Anota la forma ahora para no mezclarla con el modo de Google Cloud.
+`agents-cli` genera el `.env` con las tres líneas de Google Cloud activas y `GEMINI_API_KEY` comentada. Para AI Studio solo se comenta y se descomenta: no hay que inventar otras variables. El proyecto todavía no existe; en el paso siguiente dejas el archivo así, junto a `pyproject.toml`.
 
 ```env
-GOOGLE_API_KEY=
-GOOGLE_GENAI_USE_ENTERPRISE=0
+# Local development configuration
+# For deployment, these are set via Terraform / the deploy command.
+
+# Gemini platform configuration (default)
+#GOOGLE_GENAI_USE_ENTERPRISE=true
+#GOOGLE_CLOUD_PROJECT=my-project
+#GOOGLE_CLOUD_LOCATION=global
+
+# Alternatively, for Gemini API via Google AI Studio,
+# comment out the three lines above and uncomment:
+GEMINI_API_KEY=your-api-key-here
 ```
 
-Deja el ejemplo vacío. El valor real de `GOOGLE_API_KEY` lo escribes solo en tu archivo, en el próximo paso.
+`your-api-key-here` es un marcador. La clave real la escribes solo en tu archivo, en el próximo paso. `my-project` tampoco es un proyecto de verdad: mientras esas tres líneas sigan comentadas, no se usan.
 
-- **`GOOGLE_API_KEY`**: la clave que acabas de generar. `GEMINI_API_KEY` es el otro nombre que acepta el proyecto de agents-cli; en este taller usamos `GOOGLE_API_KEY`.
-- **`GOOGLE_GENAI_USE_ENTERPRISE=0`**: usa la API de Gemini (AI Studio) y no Agent Platform. El nombre anterior es `GOOGLE_GENAI_USE_VERTEXAI`. ADK 2.15 todavía lo lee, pero imprime un `DeprecationWarning` y pide `GOOGLE_GENAI_USE_ENTERPRISE`.
-
-No hace falta `gcloud`, ni `GOOGLE_CLOUD_PROJECT`, ni `GOOGLE_CLOUD_LOCATION` para esta prueba.
+No hace falta `gcloud` para esta prueba.
 
 ## 3. Protege tu API key
 
@@ -45,7 +51,7 @@ Una key filtrada puede generar consumo inesperado en tu cuenta. En mi caso, una 
 
 Despues de muchos emails y gracias al programa del Google Dev Expert, la factura fue reembolsada. Pero fue el error mas tonto y facil de cometer.
 
-En GitHub es fácil encontrar keys filtradas; por ejemplo, [búsquedas por `GOOGLE_API_KEY`](https://github.com/search?q=GOOGLE_API_KEY&type=code):
+En GitHub es fácil encontrar keys filtradas; por ejemplo, [búsquedas por `GEMINI_API_KEY`](https://github.com/search?q=GEMINI_API_KEY&type=code):
 
 ![Resultados de búsqueda en GitHub con API keys expuestas](/images/adk/github.png)
 

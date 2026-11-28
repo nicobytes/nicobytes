@@ -28,7 +28,7 @@ Authentication
 
 Sustituye `tu-correo@gmail.com` y `tu-project-id` por tu cuenta y el **Project ID** que anotaste en el paso 6.
 
-> **Nota:** La API key de AI Studio sigue sirviendo para iterar en local si la dejas en `.env` y `GOOGLE_GENAI_USE_ENTERPRISE=0`. Cuando actives Agent Platform (`GOOGLE_GENAI_USE_ENTERPRISE=True`), el agente usará las credenciales de `gcloud` y la configuración del proyecto. El nombre anterior de esa variable es `GOOGLE_GENAI_USE_VERTEXAI`: ADK 2.15 todavía lo acepta, pero avisa que está deprecado.
+> **Nota:** Con `GEMINI_API_KEY` activa, el agente sigue pudiendo hablar con AI Studio. Para Agent Platform se invierte el `.env` del paso 5: vuelven las tres líneas de Google Cloud y la clave queda comentada. A partir de ahí el agente usa las credenciales de `gcloud`.
 
 ## 2. Confirma el proyecto en gcloud
 
@@ -59,20 +59,27 @@ Comprueba la configuración con `gcloud config list` si hace falta.
 
 ## 3. Actualiza el archivo `.env`
 
-En la raíz del proyecto (junto a `pyproject.toml`), ajusta `.env` para que el agente use **Vertex AI** en lugar de la API de AI Studio:
+En local comentaste las tres líneas de Google Cloud y dejaste `GEMINI_API_KEY` activa. Para desplegar es al revés: descomenta esas tres líneas y comenta la clave. El archivo vuelve a la forma que generó `agents-cli`.
 
 ```env
-GOOGLE_API_KEY=
-GOOGLE_CLOUD_PROJECT=tu-project-id
+# Local development configuration
+# For deployment, these are set via Terraform / the deploy command.
+
+# Gemini platform configuration (default)
+GOOGLE_GENAI_USE_ENTERPRISE=true
+GOOGLE_CLOUD_PROJECT=my-project
 GOOGLE_CLOUD_LOCATION=global
-GOOGLE_GENAI_USE_ENTERPRISE=True
+
+# Alternatively, for Gemini API via Google AI Studio,
+# comment out the three lines above and uncomment:
+# GEMINI_API_KEY=your-api-key-here
 ```
 
-No pongas una API key real. Con Agent Platform el agente no la necesita: puedes dejar `GOOGLE_API_KEY` vacía.
+Sustituye `my-project` por el **Project ID** del paso 6. La clave queda comentada: no hace falta pegarla y no debe viajar al deploy.
 
+- **`GOOGLE_GENAI_USE_ENTERPRISE=true`**: el agente usa Agent Platform con las credenciales de GCP.
 - **`GOOGLE_CLOUD_PROJECT`**: el mismo Project ID del paso 6.
 - **`GOOGLE_CLOUD_LOCATION`**: indica **dónde se invocan los modelos Gemini** en Agent Platform, no dónde se despliega tu app Python.
-- **`GOOGLE_GENAI_USE_ENTERPRISE=True`**: indica al SDK que use Agent Platform con las credenciales de GCP. Equivale al antiguo `GOOGLE_GENAI_USE_VERTEXAI=True`.
 
 ### Modelos vs región de despliegue
 
@@ -91,13 +98,13 @@ Consulta la [matriz de disponibilidad de modelos por región](https://docs.cloud
 
 ![Disponibilidad de modelos Gemini por región en Estados Unidos](/images/adk/locations.jpeg)
 
-Lo importante para Agent Platform son el proyecto, `GOOGLE_CLOUD_LOCATION=global` y `GOOGLE_GENAI_USE_ENTERPRISE=True`.
+Lo importante para Agent Platform son el proyecto, `GOOGLE_CLOUD_LOCATION=global` y `GOOGLE_GENAI_USE_ENTERPRISE=true`, con `GEMINI_API_KEY` comentada.
 
 ## 4. Limpia `app/agent.py`
 
 Si `app/agent.py` todavía fuerza Agent Platform desde código, ese bloque sobra: el `.env` ya lo hace. **Elimínalo por completo** (no lo descomentes).
 
-El fragmento a quitar es este (el scaffold antiguo escribía el nombre previo de la variable):
+El fragmento a quitar es este:
 
 ```python
 import os
@@ -106,7 +113,7 @@ import google.auth
 _, project_id = google.auth.default()
 os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
 os.environ["GOOGLE_CLOUD_LOCATION"] = "global"
-os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
+os.environ["GOOGLE_GENAI_USE_ENTERPRISE"] = "true"
 ```
 
 Si lo tenías entre comillas triples (`""" ... """`), borra todo el bloque, incluidas las comillas. Así el agente leerá solo las variables de `.env` y las credenciales de `gcloud`.
