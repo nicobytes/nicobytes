@@ -25,42 +25,50 @@ cd my-first-agent
 
 Qué hace cada flag:
 
-- **`--prototype` (`-p`)**: crea un proyecto mínimo **sin CI/CD ni infraestructura Terraform**. Ideal para empezar a codear y probar en local; más adelante puedes añadir despliegue con `agents-cli scaffold enhance`.
-- **`--yes` (`-y`)**: modo no interactivo; omite prompts y usa los valores por defecto.
-- **`-d agent_runtime`**: indica que el destino de despliegue será **Agent Runtime** (Gemini Enterprise Agent Platform). No genera la infraestructura completa en modo prototype, pero deja el proyecto orientado a ese target.
+- **`--prototype` (`-p`)**: sin pipeline de CI/CD (`cicd_runner: skip`). Si omites `-d`, el destino queda en `none` y no aparece la carpeta `deployment/`.
+- **`--yes` (`-y`)**: modo no interactivo; omite prompts y usa los valores por defecto (plantilla `adk_python`).
+- **`-d agent_runtime`**: el manifiesto queda con `deployment_target: agent_runtime` y `region: us-east1`. El scaffold **sí** incluye `deployment/terraform`, `deployment_metadata.json` y `app/app_utils/reasoning_engine_adapter.py`. No hace falta aplicar ese Terraform en este taller: aquí solo corremos el agente en local.
 
 El CLI crea la carpeta `my-first-agent` por ti. No la crees manualmente antes de ejecutar el comando.
 
-> **Nota:** Si prefieres el atajo del quickstart, `agents-cli create my-first-agent --adk` combina ADK + `agent_runtime` + `prototype` y también omite prompts.
+> **Nota:** El atajo `agents-cli create my-first-agent --adk` junta la plantilla ADK, `agent_runtime` y `prototype`, y también omite prompts. En este taller usamos el comando de arriba, que es el que deja el mismo árbol.
 
 ## 2. Conoce la estructura del proyecto
 
-Con `--prototype`, el árbol es más liviano que un proyecto con despliegue completo: tendrás el código del agente y la configuración base, pero **no** pipelines de CI/CD ni carpetas de Terraform. Al terminar, deberías ver algo como esto:
+Al terminar, la carpeta se parece a esto (se omiten archivos sueltos de Terraform y de tests):
 
-```bash
-.
-├── GEMINI.md
-├── README.md
-├── agents-cli-manifest.yaml
+```text
+my-first-agent/
 ├── app
 │   ├── __init__.py
 │   ├── agent.py
-│   ├── agent_runtime_app.py
+│   ├── fast_api_app.py
 │   └── app_utils
+│       ├── a2a.py
+│       ├── reasoning_engine_adapter.py
+│       └── services.py
+├── deployment
 ├── deployment_metadata.json
+├── agents-cli-manifest.yaml
 ├── pyproject.toml
-├── tests
-│   ├── eval
-│   ├── integration
-│   └── unit
-└── uv.lock
+├── uv.lock
+├── Dockerfile
+├── .env
+├── .env.example
+├── GEMINI.md
+├── README.md
+└── tests
 ```
+
+No hay `prompt.md` ni `Makefile`. La instrucción y las tools viven en `app/agent.py`.
 
 Los archivos más importantes para empezar:
 
-- **`app/agent.py`**: define el agente (modelo, instrucciones y herramientas).
-- **`app/agent_runtime_app.py`**: punto de entrada para ejecutar el agente en local y en producción.
+- **`app/agent.py`**: el agente (modelo `gemini-3.8-flash`, instrucción y las tools `get_weather` y `get_current_time`) y el `App` que lo sirve.
+- **`app/__init__.py`**: exporta `app`. `adk run` y `adk web` descubren el paquete por aquí.
+- **`agents-cli-manifest.yaml`**: carpeta `app`, nombre `my_first_agent` y destino Agent Runtime.
 - **`pyproject.toml`** y **`uv.lock`**: dependencias del proyecto gestionadas con uv.
+- **`.env`**: variables locales. En el paso siguiente lo dejas en modo API key.
 
 ## 3. Instala las dependencias
 
@@ -80,7 +88,16 @@ Con las dependencias instaladas, lanza la interfaz de prueba:
 agents-cli playground
 ```
 
-Se abrirá una sesión interactiva en el navegador para chatear con tu agente en local.
+Se abrirá una sesión interactiva en el navegador para chatear con tu agente en local. La URL la imprime el comando; por defecto es `http://127.0.0.1:8080`.
+
+El mismo proyecto también se corre con el CLI de ADK, que el README del scaffold menciona como `uv run adk`. Esos dos comandos van a fallar igual que el playground hasta que pongas la API key en el paso siguiente:
+
+```bash
+uv run adk run app
+uv run adk web app --port 8000
+```
+
+`app` es la carpeta del agente. `adk web` usa el puerto **8000**, distinto del **8080** del playground. No hay `make`.
 
 ### Error esperado al primer arranque
 

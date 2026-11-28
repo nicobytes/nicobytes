@@ -1,7 +1,7 @@
 ---
 titleStep: 'Bienvenida'
 title: '¡Bienvenido a Tu primer Agent con Google ADK!'
-description: 'Introducción al taller: construirás un agente con Google ADK, system prompt en prompt.md, function tools y pruebas en el playground local.'
+description: 'Introducción al taller: generarás el agente con agents-cli, ajustarás la instrucción y lo probarás en local con playground, adk run y adk web.'
 order: 1
 nextStep: '02-arquitect'
 ---
@@ -10,10 +10,10 @@ En este codelab vas a construir un agente con el [Agent Development Kit (ADK)](h
 
 ## Qué vas a hacer
 
-- Inicializar un proyecto nuevo de agente con ADK
-- Definir un system prompt estructurado en `prompt.md`
-- Añadir function tools en Python (`get_weather`, `get_products`)
-- Probar la ejecución del agente en local
+- Crear el proyecto `my-first-agent` con `agents-cli`
+- Ajustar el system prompt dentro de `app/agent.py`
+- Leer la tool de clima que ya trae el scaffold (`get_weather`) y sumar una tool que llama a una API (`get_products`)
+- Probar el agente con `agents-cli playground`, `uv run adk run` y `uv run adk web`
 
 ## Qué necesitas
 
@@ -23,4 +23,4 @@ En este codelab vas a construir un agente con el [Agent Development Kit (ADK)](h
 
 **Duración estimada:** 1 h
 
-> **¿Quieres desplegarlo en la nube?** Después de este taller puedes continuar con [Despliegue tu Agent](/agent-adk-deploy/01-google-project).
+> **¿Quieres desplegarlo en la nube?** Después de este taller puedes continuar con [Despliega tu agente usando Agent runtime](/agent-adk-deploy/01-welcome).

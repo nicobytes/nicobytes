@@ -1,6 +1,6 @@
 {
-  "title": "Despliegue tu Agent",
-  "description": "Lleva tu agente ADK a producción: prepáralo en local, configura Google Cloud, despliega en Agent Runtime y consúmelo vía REST API desde curl y microservicios Python.",
+  "title": "Despliega tu agente usando Agent runtime",
+  "description": "Publica tu agente ADK: primero lo corres en local con una API key de Gemini, luego configuras Google Cloud, lo despliegas en Agent Runtime y lo consumes vía REST API desde curl y microservicios Python.",
   "order": 3,
   "level": "intermediate",
   "tags": ["python", "agents", "adk", "gcp", "deploy"]

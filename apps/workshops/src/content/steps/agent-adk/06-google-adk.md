@@ -13,58 +13,53 @@ En el paso anterior el agente ya respondía en el playground. Ahora toca abrir e
 
 El [Agent Development Kit (ADK)](https://adk.dev/) es el SDK de Python de Google para construir agentes. En lugar de armar llamadas al modelo a mano, declaras un **`Agent`** con nombre, modelo, instrucciones y (opcionalmente) herramientas. ADK se encarga del resto: sesiones, historial, trazas en el playground y despliegue.
 
-En este paso nos quedamos con lo mínimo: **un agente que solo conversa**, sin tools.
+En este paso no reescribes el archivo. Lees el agente que generó el comando y cambias **solo** la instrucción, para ver el efecto al instante. Las tools se quedan.
 
 ## 2. Abre `app/agent.py`
 
-El proyecto generado con `agents-cli` incluye un agente de ejemplo parecido a esto:
+El proyecto generado con `agents-cli` deja el agente así (las funciones `get_weather` y `get_current_time` están justo encima; las leemos en el paso de herramientas):
 
 ```python
+MODEL = "gemini-3.8-flash"
+
 root_agent = Agent(
-    name="root_agent",
+    name="my_first_agent",
     model=Gemini(
-        model="gemini-flash-latest",
+        model=MODEL,
         retry_options=types.HttpRetryOptions(attempts=3),
     ),
     instruction="You are a helpful AI assistant designed to provide accurate and useful information.",
     tools=[get_weather, get_current_time],
 )
+
+app = App(
+    root_agent=root_agent,
+    name="app",
+)
 ```
 
-Léelo con calma. Es la pieza central del taller: todo lo que el agente *es* y *hace* parte de aquí.
+Léelo con calma. Es la pieza central del taller: todo lo que el agente *es* y *hace* parte de aquí. `name="my_first_agent"` ya coincide con `create_params.root_agent_name` en `agents-cli-manifest.yaml`. No lo cambies a `root_agent`.
 
 ## 3. Qué significa cada parámetro
 
 | Parámetro | Qué hace |
 |-----------|----------|
-| **`name`** | Identificador interno del agente. ADK lo usa en trazas, sesiones y despliegue. |
-| **`model`** | El LLM que responde. Aquí es **Gemini** (`gemini-flash-latest`), rápido y barato para iterar en local. |
-| **`retry_options`** | Reintentos automáticos si la API falla (red, rate limit, etc.). `attempts=3` es un valor razonable para desarrollo. |
+| **`name`** | Identificador interno del agente. ADK lo usa en trazas, sesiones y despliegue. Aquí es `my_first_agent`. |
+| **`model`** | El LLM que responde. El scaffold escribe **Gemini** `gemini-3.8-flash`. |
+| **`retry_options`** | Reintentos automáticos si la API falla (red, rate limit, etc.). `attempts=3` es el valor que deja el comando. |
 | **`instruction`** | El **system prompt**: la personalidad, tono y reglas del agente. Es lo que más vas a tocar hoy. |
-| **`tools`** | Funciones que el modelo puede invocar (clima, hora, APIs…). Las veremos más adelante; por ahora las quitamos. |
+| **`tools`** | `get_weather` y `get_current_time`, ya registradas. No las borres. |
+| **`app`** | El `App` que sirve al agente, con `name="app"` (la carpeta). No lo quites. |
 
 > **Nota:** En otros frameworks esto se llama *system prompt* o *system message*. En ADK, el campo se llama **`instruction`**.
 
-## 4. Simplifica el agente
+## 4. Cambia solo la instrucción
 
-Vamos a dejarlo lo más simple posible para que veas el efecto del `instruction` sin distracciones.
-
-**Elimina** las funciones de herramientas (`get_weather`, `get_current_time`) y sus imports si ya no se usan en ningún otro sitio.
-
-**Deja** el agente así:
+Sustituye el string de `instruction`. Deja `name`, `model`, `tools` y `app` como están:
 
 ```python
-root_agent = Agent(
-    name="root_agent",
-    model=Gemini(
-        model="gemini-flash-latest",
-        retry_options=types.HttpRetryOptions(attempts=3),
-    ),
     instruction="Responde siempre como un pirata. Usa expresiones náuticas y un tono divertido.",
-)
 ```
-
-Sin `tools=`. Sin lógica extra. Solo Gemini + una personalidad clara.
 
 ## 5. Prueba el cambio
 
@@ -74,7 +69,7 @@ Guarda el archivo y vuelve a lanzar el playground:
 agents-cli playground
 ```
 
-Pregúntale algo trivial, por ejemplo *«¿Qué hora es?»* o *«Explícame qué es Python»*. Debería contestarte **como pirata**, aunque no tenga herramientas para consultar la hora real. Eso confirma que el `instruction` manda sobre el tono y el estilo de la respuesta.
+Pregúntale algo que no dispare una tool, por ejemplo *«Explícame qué es Python»*. Debería contestarte **como pirata**. Eso confirma que el `instruction` manda sobre el tono. Si preguntas la hora o el clima, puede llamar a `get_current_time` o `get_weather`: esas funciones siguen en el archivo.
 
 ![ADK Dev UI con el agente respondiendo como pirata tras cambiar el instruction](/images/adk/camarada.png)
 
