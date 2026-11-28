@@ -2,16 +2,16 @@
 title: 'Prueba tu agente desplegado'
 titleStep: 'Prueba REST'
 description: 'Prueba el agente desplegado con un access token temporal y la REST API de Vertex AI Agent Engine.'
-order: 5
-prevStep: '04-deploy'
-nextStep: '06-consume-prod'
+order: 6
+prevStep: '05-deploy'
+nextStep: '07-consume-prod'
 ---
 
 En el paso anterior desplegaste el agente y anotaste el **Reasoning Engine ID** y la **región del deploy**. Ahora lo consumes desde fuera del playground: la primera opción es la **REST API** con un **access token temporal** generado con `gcloud`.
 
 > **Nota:** El token caduca en poco tiempo (suele durar ~1 hora). Si recibes `401 Unauthorized`, vuelve a ejecutar `gcloud auth print-access-token`.
 
-> **Importante:** La región del Reasoning Engine (`DEPLOY_REGION`) es la que mostró `agents-cli deploy` (por ejemplo `us-east1`). No confundirla con `GOOGLE_CLOUD_LOCATION=global` del paso 3, que solo aplica a invocar Gemini en local.
+> **Importante:** La región del Reasoning Engine (`DEPLOY_REGION`) es la que mostró `agents-cli deploy` (por ejemplo `us-east1`). No confundirla con `GOOGLE_CLOUD_LOCATION=global` del paso 4, que solo aplica a invocar Gemini en local.
 
 ## 1. Obtén un access token
 

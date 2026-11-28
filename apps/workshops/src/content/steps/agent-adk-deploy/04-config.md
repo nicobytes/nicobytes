@@ -1,13 +1,13 @@
 ---
 title: 'Configura Vertex AI en tu proyecto'
 titleStep: 'Vertex AI'
-description: 'Autentica con agents-cli, alinea gcloud y prepara .env para usar Vertex AI en local antes del despliegue.'
-order: 3
-prevStep: '02-gcloud-cli'
-nextStep: '04-deploy'
+description: 'Autentica con agents-cli, alinea gcloud y prepara .env para usar Agent Platform en local antes del despliegue.'
+order: 4
+prevStep: '03-local-agent'
+nextStep: '05-deploy'
 ---
 
-En el paso anterior dejaste **`gcloud` instalado**, con sesión iniciada y el **Project ID** correcto. Ahora pasas de desarrollo local con **API key de AI Studio** (taller anterior) a un entorno listo para **Vertex AI**: autenticación, variables de entorno y una prueba en el playground antes de desplegar en el siguiente paso.
+En el paso anterior el agente ya respondía en local con **API key de AI Studio**. Ahora lo pasas a **Agent Platform** (antes Vertex AI): mismas credenciales de `gcloud`, variables de entorno actuales y una prueba en el playground antes de desplegar.
 
 ## 1. Verifica la autenticación
 
@@ -28,7 +28,7 @@ Authentication
 
 Sustituye `tu-correo@gmail.com` y `tu-project-id` por tu cuenta y el **Project ID** que anotaste en el paso 1.
 
-> **Nota:** La API key de AI Studio sigue sirviendo para iterar en local si la mantienes en `.env`. Cuando uses Vertex (`GOOGLE_GENAI_USE_VERTEXAI=True`), el agente usará las credenciales de `gcloud` y la configuración del proyecto.
+> **Nota:** La API key de AI Studio sigue sirviendo para iterar en local si la dejas en `.env` y `GOOGLE_GENAI_USE_ENTERPRISE=0`. Cuando actives Agent Platform (`GOOGLE_GENAI_USE_ENTERPRISE=True`), el agente usará las credenciales de `gcloud` y la configuración del proyecto. El nombre anterior de esa variable es `GOOGLE_GENAI_USE_VERTEXAI`: ADK 2.15 todavía lo acepta, pero avisa que está deprecado.
 
 ## 2. Confirma el proyecto en gcloud
 
@@ -62,15 +62,17 @@ Comprueba la configuración con `gcloud config list` si hace falta.
 En la raíz del proyecto (junto a `pyproject.toml`), ajusta `.env` para que el agente use **Vertex AI** en lugar de la API de AI Studio:
 
 ```env
-GOOGLE_API_KEY=----------
+GOOGLE_API_KEY=
 GOOGLE_CLOUD_PROJECT=tu-project-id
 GOOGLE_CLOUD_LOCATION=global
-GOOGLE_GENAI_USE_VERTEXAI=True
+GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
+No pongas una API key real. Con Agent Platform el agente no la necesita: puedes dejar `GOOGLE_API_KEY` vacía.
+
 - **`GOOGLE_CLOUD_PROJECT`**: el mismo Project ID del paso 1.
-- **`GOOGLE_CLOUD_LOCATION`**: indica **dónde se invocan los modelos Gemini** en Vertex AI, no dónde se despliega tu app Python.
-- **`GOOGLE_GENAI_USE_VERTEXAI=True`**: indica al SDK que use Vertex AI con las credenciales de GCP.
+- **`GOOGLE_CLOUD_LOCATION`**: indica **dónde se invocan los modelos Gemini** en Agent Platform, no dónde se despliega tu app Python.
+- **`GOOGLE_GENAI_USE_ENTERPRISE=True`**: indica al SDK que use Agent Platform con las credenciales de GCP. Equivale al antiguo `GOOGLE_GENAI_USE_VERTEXAI=True`.
 
 ### Modelos vs región de despliegue
 
@@ -89,13 +91,13 @@ Consulta la [matriz de disponibilidad de modelos por región](https://docs.cloud
 
 ![Disponibilidad de modelos Gemini por región en Estados Unidos](/images/adk/locations.jpeg)
 
-Puedes dejar `GOOGLE_API_KEY` vacía o con un marcador si ya no la usas en este entorno; lo importante para Vertex son el proyecto, `GOOGLE_CLOUD_LOCATION=global` y `GOOGLE_GENAI_USE_VERTEXAI=True`.
+Lo importante para Agent Platform son el proyecto, `GOOGLE_CLOUD_LOCATION=global` y `GOOGLE_GENAI_USE_ENTERPRISE=True`.
 
 ## 4. Limpia `app/agent.py`
 
-En el taller anterior comentaste un bloque que forzaba Vertex AI desde código. Con la configuración en `.env`, ese bloque sobra: **elimínalo por completo** (no lo descomentes).
+Si `app/agent.py` todavía fuerza Agent Platform desde código, ese bloque sobra: el `.env` ya lo hace. **Elimínalo por completo** (no lo descomentes).
 
-El fragmento a quitar es este:
+El fragmento a quitar es este (el scaffold antiguo escribía el nombre previo de la variable):
 
 ```python
 import os
