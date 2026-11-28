@@ -1,13 +1,13 @@
 ---
 title: 'Configura la API key de Google AI Studio'
 titleStep: 'API key'
-description: 'Obtén una API key en AI Studio, configúrala en .env y prepara el agente para ejecutarse en local sin Vertex AI.'
+description: 'Obtén una API key en AI Studio, configúrala en .env y prepara el agente para ejecutarse en local sin Gemini Enterprise Agent Platform.'
 order: 5
 prevStep: '04-create-project'
 nextStep: '06-google-adk'
 ---
 
-En el paso anterior viste un error de autenticación al ejecutar `agents-cli playground`: por defecto, ADK intenta usar **Vertex AI**. En este paso configurarás una **API key de Google AI Studio** para que el agente funcione en local sin credenciales de `gcloud`.
+En el paso anterior viste un error de autenticación al ejecutar `agents-cli playground`: por defecto, ADK intenta usar **Gemini Enterprise Agent Platform** (antes Vertex AI). En este paso configurarás una **API key de Google AI Studio** para que el agente funcione en local sin credenciales de `gcloud`.
 
 ## 1. Crea tu API key
 

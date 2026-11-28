@@ -11,7 +11,7 @@ El agente ya respondió en tu máquina con la API key. Para **publicarlo** hace 
 
 En este paso lo creas (o eliges uno que ya tengas) y habilitas las APIs de **Agent Runtime** desde la consola. En el siguiente instalarás **gcloud CLI**, iniciarás sesión, elegirás este proyecto y habilitarás las mismas APIs desde la terminal.
 
-> **Nota:** La carpeta `my-first-agent` ya debería existir (el paso anterior, o [Tu primer Agent con Google ADK](/agent-adk/01-welcome)). Aquí creas el proyecto de la nube, que es otra cosa: el contenedor de facturación y APIs.
+> **Nota:** La carpeta `my-first-agent` ya debería existir: la creaste en el paso anterior. Aquí creas el proyecto de la nube, que es otra cosa: el contenedor de facturación y APIs.
 
 ## 1. Crea (o elige) un proyecto en Google Cloud
 

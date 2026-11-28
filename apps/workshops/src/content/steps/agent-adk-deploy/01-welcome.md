@@ -6,7 +6,7 @@ order: 1
 nextStep: '02-arquitect'
 ---
 
-En este codelab vas a **publicar** un agente hecho con el [Agent Development Kit (ADK)](https://adk.dev/). El personaje es el de [Tu primer Agent con Google ADK](/agent-adk/01-welcome): un pirata con el mismo workflow de preguntas. El código lo genera `agents-cli` y ya incluye `get_weather` y `get_current_time`; aquí solo cambias la instrucción. Lo dejas corriendo en tu máquina, lo subes a **Agent Runtime** en Google Cloud y lo llamas desde fuera, como lo haría otro servicio.
+En este codelab vas a **publicar** un agente hecho con el [Agent Development Kit (ADK)](https://adk.dev/). El código lo genera `agents-cli` y ya incluye `get_weather` y `get_current_time`. Aquí solo cambias la instrucción para que responda en español y use esas dos tools. Lo dejas corriendo en tu máquina, lo subes a **Agent Runtime** en Google Cloud y lo llamas desde fuera, como lo haría otro servicio.
 
 ## Qué vas a hacer
 
@@ -27,10 +27,9 @@ En este codelab vas a **publicar** un agente hecho con el [Agent Development Kit
 - Un navegador web, como Chrome
 - Una cuenta de Google, para la API key de AI Studio. La **facturación** de Google Cloud hace falta más adelante, solo cuando despliegues
 - Conocimientos básicos de Python y de la terminal
-- El agente del taller anterior, **o** ganas de generarlo en el paso de agente local. Este taller se sigue solo
 
-Está pensado para desarrolladores de nivel intermedio que ya armaron (o van a armar) un agente con ADK y quieren verlo fuera de su laptop.
+Está pensado para desarrolladores de nivel intermedio que quieren ver un agente ADK fuera de su laptop: primero en local, después en Agent Runtime.
 
 **Duración estimada:** 2 h
 
-> **¿Aún no tienes el agente?** Puedes hacer antes [Tu primer Agent con Google ADK](/agent-adk/01-welcome), o generarlo en el paso de agente local: el comando deja las tools y tú pegas el prompt de pirata. El siguiente paso es el mapa: de tu máquina a Agent Runtime y, desde ahí, a quien lo consume en producción.
+El siguiente paso es el mapa: de tu máquina a Agent Runtime y, desde ahí, a quien lo consume en producción.

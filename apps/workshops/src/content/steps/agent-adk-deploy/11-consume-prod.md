@@ -18,7 +18,7 @@ Aquí usas la **misma REST API** del paso 10, pero con autenticación de **Servi
 ## 1. Prepara la identidad en GCP
 
 1. En [IAM & Admin → Service Accounts](https://console.cloud.google.com/iam-admin/serviceaccounts), crea una SA (por ejemplo `agent-client@TU_PROJECT_ID.iam.gserviceaccount.com`).
-2. Asígnale el rol **Vertex AI User** (`roles/aiplatform.user`).
+2. Asígnale el rol **Agent Platform User** (`roles/aiplatform.user`). En la consola ese rol se llamaba **Vertex AI User**; el identificador no cambió.
 3. **Local o CI:** descarga una clave JSON y apúntala con `GOOGLE_APPLICATION_CREDENTIALS`.
 4. **Cloud Run, GKE o Compute Engine:** adjunta la SA al servicio y usa ADC (sin clave JSON).
 
@@ -111,7 +111,7 @@ if __name__ == "__main__":
     main()
 ```
 
-Prueba preguntas que usen tus tools (clima, productos, etc.) para confirmar que el agente remoto se comporta igual que en el playground.
+La pregunta del ejemplo debe llamar a `get_weather` y la respuesta tiene que llegar en español, igual que en el playground. Para la otra tool, cambia el mensaje a *«¿Qué hora es en San Francisco?»*.
 
 ## 3. Errores frecuentes
 

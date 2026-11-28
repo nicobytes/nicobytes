@@ -1,13 +1,13 @@
 ---
-title: 'Configura Vertex AI en tu proyecto'
-titleStep: 'Vertex AI'
+title: 'Configura Gemini Enterprise Agent Platform'
+titleStep: 'Agent Platform'
 description: 'Autentica con agents-cli, alinea gcloud y prepara .env para usar Agent Platform en local antes del despliegue.'
 order: 8
 prevStep: '07-gcloud-cli'
 nextStep: '09-deploy'
 ---
 
-El agente ya respondió en local con la **API key de AI Studio**, y en el paso anterior dejaste **`gcloud`** autenticado. Ahora lo pasas a **Agent Platform** (antes Vertex AI): mismas credenciales, variables de entorno actuales y una prueba en el playground antes de desplegar.
+El agente ya respondió en local con la **API key de AI Studio**, y en el paso anterior dejaste **`gcloud`** autenticado. Ahora lo pasas a **Gemini Enterprise Agent Platform** (antes Vertex AI). En este taller la llamamos **Agent Platform**: mismas credenciales, variables de entorno actuales y una prueba en el playground antes de desplegar.
 
 ## 1. Verifica la autenticación
 
@@ -32,7 +32,7 @@ Sustituye `tu-correo@gmail.com` y `tu-project-id` por tu cuenta y el **Project I
 
 ## 2. Confirma el proyecto en gcloud
 
-Asegúrate de que el CLI apunta al mismo proyecto que usarás con Vertex:
+Asegúrate de que el CLI apunta al mismo proyecto que usarás con Agent Platform:
 
 ```bash
 gcloud config set project TU_PROJECT_ID
@@ -87,7 +87,7 @@ Son dos cosas distintas:
 
 | Concepto | Qué configura | Ejemplo |
 | --- | --- | --- |
-| **Ubicación del modelo** (`GOOGLE_CLOUD_LOCATION`) | El endpoint de Vertex AI desde el que el agente **llama al LLM** | `global` |
+| **Ubicación del modelo** (`GOOGLE_CLOUD_LOCATION`) | El endpoint de Agent Platform desde el que el agente **llama al LLM** | `global` |
 | **Región del servicio** | Dónde corre tu **app Python** en GCP (Cloud Run, Agent Runtime, etc.) | `us-central1`, `us-east1`, … |
 
 Usa **`GOOGLE_CLOUD_LOCATION=global`** porque los modelos más recientes de Gemini (previews y versiones nuevas) solo están disponibles en el endpoint **global**. Si pones una región concreta como `us-east1`, el agente puede fallar al invocar un modelo que no existe en esa ubicación.
@@ -102,7 +102,7 @@ Lo importante para Agent Platform son el proyecto, `GOOGLE_CLOUD_LOCATION=global
 
 El `app/agent.py` que generó el comando no asigna estas variables en código. No lo toques en este paso: con el `.env` y las credenciales de `gcloud` basta.
 
-## 4. Prueba en local con Vertex
+## 4. Prueba en local con Agent Platform
 
 Antes de subir a la nube, valida que el agente arranca con la nueva configuración:
 
