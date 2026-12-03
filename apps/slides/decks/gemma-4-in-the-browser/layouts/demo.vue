@@ -1,0 +1,13 @@
+<script setup lang="ts">
+// Hand-off slide for live demos. `url` is shown large; slot holds the "what we'll show" list.
+defineProps<{ kicker?: string; url?: string; color?: 'blue' | 'green' | 'red' | 'yellow' }>()
+</script>
+
+<template>
+  <div class="slidev-layout g-demo" :class="`is-${color ?? 'blue'}`">
+    <div class="g-demo-tag"><carbon-play-filled-alt /> Live demo</div>
+    <div class="g-demo-body"><slot /></div>
+    <a v-if="url" class="g-demo-url" :href="`https://${url}`" target="_blank">{{ url }}</a>
+    <div class="g-dots" aria-hidden="true"><i /><i /><i /><i /></div>
+  </div>
+</template>
