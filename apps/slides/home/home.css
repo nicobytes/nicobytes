@@ -53,11 +53,11 @@ body::before {
 
 h1 {
   margin: 0.55rem 0 0;
-  font-weight: 800;
-  font-stretch: 75%;
+  font-weight: 700;
+  font-stretch: 88%;
   font-size: clamp(4.75rem, 16vw, 8.5rem);
-  line-height: 0.84;
-  letter-spacing: -0.035em;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
 }
 
 .lede {
@@ -120,7 +120,7 @@ h1 {
   font-size: clamp(1.85rem, 4vw, 2.75rem);
   font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 }
 
 .entry-body h2 a {
