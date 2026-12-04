@@ -24,8 +24,8 @@ html:root {
 }
 
 /* ---------- One surface ----------
-   The container behind the slides carries the ground; slides are
-   transparent, so a transition only fades content, never the background. */
+   The container behind the slides carries the ground. Slides are
+   transparent, so the window colour stays on every slide. */
 html,
 body,
 #app,

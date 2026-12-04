@@ -9,7 +9,7 @@ fonts:
   mono: 'Martian Mono'
   # Loaded in index.html with their variable width axes
   provider: none
-transition: fade-out
+transition: none
 layout: stage
 class: t-title cover
 ---

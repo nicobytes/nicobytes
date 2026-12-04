@@ -158,8 +158,8 @@ body,
 }
 
 /* ---------- Section: full-bleed colour ---------- */
-/* global-bottom.vue sets --g-bleed on <html> for section slides, so the letterbox
-   bars of a window wider than 16:9 get the same colour (no white edges).
+/* global-bottom.vue sets --g-bleed on <html> from the slide background
+   (section colour or demo wash), so letterbox bars match it.
    .slidev-slide-content is included too: when the canvas is scaled to a fractional
    size, a white background there leaks a 1px light seam at the slide edge. */
 html {

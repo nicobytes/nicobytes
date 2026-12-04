@@ -11,7 +11,7 @@ fonts:
   mono: 'Google Sans Code'
   # Loaded in index.html
   provider: none
-transition: fade
+transition: none
 layout: cover
 ---
 
