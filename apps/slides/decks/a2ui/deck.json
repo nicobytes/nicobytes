@@ -1,0 +1,6 @@
+{
+  "title": "A2UI",
+  "description": "Google's protocol that lets your agent design the interface. The agent sends a description. Angular draws it with native components.",
+  "date": "2026-12-04",
+  "tags": ["a2ui", "adk", "angular", "generative-ui"]
+}
