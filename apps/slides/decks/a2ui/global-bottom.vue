@@ -25,7 +25,9 @@ watchEffect(() => {
       ? sections[color]
       : fm.layout === 'demo'
         ? washes[color]
-        : fm.stage === 'dark' || fm.layout === 'photo'
+        : fm.layout === 'parlana'
+          ? '#f6f4ef'
+          : fm.stage === 'dark' || fm.layout === 'photo'
           ? '#121212'
           : '#ffffff'
   document.documentElement.style.setProperty('--g-bleed', bleed)

@@ -48,7 +48,16 @@ color: blue
 </div>
 
 <!--
-Veinte segundos. No recorras los badges. La charla empieza en el siguiente slide.
+Veinte segundos. No recorras los badges. Sigue con Parlana.
+-->
+
+---
+layout: parlana
+---
+
+<!--
+Mi empresa, en una frase: Parlana convierte mensajes de WhatsApp en citas confirmadas.
+Treinta segundos. Invita a escanear el QR; al final vuelve a aparecer. La charla empieza en el siguiente slide.
 -->
 
 ---
@@ -901,4 +910,12 @@ layout: thanks
 
 <!--
 Fin. Los links están en el slide anterior. nicobytes.com y @nicobytes están en este.
+-->
+
+---
+layout: parlana
+---
+
+<!--
+Déjalo en pantalla durante las preguntas. El QR lleva a instagram.com/parlana.bo.
 -->

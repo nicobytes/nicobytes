@@ -1,6 +1,6 @@
 # A2UI — speaker outline
 
-Not published. 44 slides, in Spanish. About 35 minutes if each spectrum pause is one prompt. Four pauses: the controlled chart, the flight playground, the open sandbox, then the streaming Theater.
+Not published. 46 slides, in Spanish. About 35 minutes if each spectrum pause is one prompt. Four pauses: the controlled chart, the flight playground, the open sandbox, then the streaming Theater.
 
 Apart from the Angular install command, the room does not read code. Diagrams and the flight surface carry the protocol. API names stay in the speaker notes of the ADK and Angular slides, for questions.
 
@@ -8,13 +8,13 @@ Apart from the Angular install command, the room does not read code. Diagrams an
 
 | # | Part | Slides | Key message |
 |---|------|--------|-------------|
-| 1 | Opening | 1–3 | The agent can design the screen, not only answer |
-| 2 | Text falls short | 4–9 | A paragraph is not an interface. Thesys shots, then a real CopilotKit card |
-| 3 | Where A2UI sits | 10–23 | Three pillars (11), then each one as title, demos, full-bleed photo. Controlled 12–15, declarative 16–19, open 20–22. What you keep is 23 |
-| 4 | Protocol | 24–32 | The a2ui.org diagram, then the flight surface, then the messages. **Streaming pause is 32** |
-| 5 | Google ADK | 33–36 | ADK calls the tool and the model. The SDK checks the output |
-| 6 | Angular | 37–41 | Native renderers and the Angular install (38), surface, the component gallery, three wires |
-| 7 | Close | 42–44 | Takeaways, resources |
+| 1 | Opening | 1–4 | The agent can design the screen, not only answer. **Parlana, the speaker's company, is 3 and again 46** |
+| 2 | Text falls short | 5–10 | A paragraph is not an interface. Thesys shots, then a real CopilotKit card |
+| 3 | Where A2UI sits | 11–24 | Three pillars (12), then each one as title, demos, full-bleed photo. Controlled 13–16, declarative 17–20, open 21–23. What you keep is 24 |
+| 4 | Protocol | 25–33 | The a2ui.org diagram, then the flight surface, then the messages. **Streaming pause is 33** |
+| 5 | Google ADK | 34–37 | ADK calls the tool and the model. The SDK checks the output |
+| 6 | Angular | 38–42 | Native renderers and the Angular install (39), surface, the component gallery, three wires |
+| 7 | Close | 43–46 | Takeaways, resources, questions, then Parlana |
 
 The two dark slides (ad spend, Paris) are Thesys, thesys.dev. They are the picture of the problem, not the protocol. Say that, then leave them. The three photos on the spectrum slide are the coloring book, the brick build, and the loft. They are free Unsplash License photos, saved at 2560×1440 in `public/pillars/`:
 
@@ -26,11 +26,11 @@ The two dark slides (ad spend, Paris) are Thesys, thesys.dev. They are the pictu
 
 Three spectrum pauses, in the photo order, then the streaming Theater. None of them iframe. Switch windows. Have the tabs open before you start.
 
-### Controlled (slides 13 and 14)
+### Controlled (slides 14 and 15)
 
-Slide 13 is the diagram: the app already owns WeatherCard, the agent only calls get_weather. Don't read the code. Point at the card, then at the tool.
+Slide 14 is the diagram: the app already owns WeatherCard, the agent only calls get_weather. Don't read the code. Point at the card, then at the tool.
 
-Slide 14 is the window switch.
+Slide 15 is the window switch.
 
 1. Tab already open: https://showcase-built-in-agent-production.up.railway.app/demos/gen-ui-tool-based
 2. CopilotKit built-in agent. No API key. The pill on the slide says Controlled. The host is too long to print.
@@ -38,17 +38,17 @@ Slide 14 is the window switch.
 4. Point at the chart. The app shipped only a bar chart and a pie chart. The agent filled the data. It cannot invent a third component.
 5. One chart is enough. This is not the Angular app.
 
-### Declarative (slides 17 and 18)
+### Declarative (slides 18 and 19)
 
-The homepage animation on slide 17 plays inside the deck. Slide 18 is a window switch to the playground, because a2ui.open.bot sends `X-Frame-Options: DENY`.
+The homepage animation on slide 18 plays inside the deck. Slide 19 is a window switch to the playground, because a2ui.open.bot sends `X-Frame-Options: DENY`.
 
 1. Tab already open: https://a2ui.open.bot/ (docs link: go.copilotkit.ai/a2ui-playground). No API key.
 2. Paste: Berlin to San Francisco today, and two tickets back on Oct 19.
 3. Let the surface stream. Point at one real control.
 4. Say it is CopilotKit's hosted Gemini, not the Angular app. Compare it with the pie chart: there the agent could only fill a shipped chart. Here it assembles a surface from the catalog.
-5. If the network fails, skip it. Slide 17 already made the point.
+5. If the network fails, skip it. Slide 18 already made the point.
 
-### Open (slide 21)
+### Open (slide 22)
 
 1. Tab already open: https://showcase-built-in-agent-production.up.railway.app/demos/open-gen-ui
 2. Same built-in agent. No API key. The pill says Open.
@@ -57,7 +57,7 @@ The homepage animation on slide 17 plays inside the deck. Slide 18 is a window s
 5. If it is slow, one suggestion is enough. Quicksort visualization is the backup.
 6. The Thesys shots were the picture of the problem. This is the open pillar. It is not A2UI.
 
-### Streaming (slide 32)
+### Streaming (slide 33)
 
 1. Tab already open: https://a2ui-composer.ag-ui.com/theater?scenario=restaurant-finder&step=20
 2. A recorded JSONL playback, 40 steps. Messages on the left, React renderer on the right.

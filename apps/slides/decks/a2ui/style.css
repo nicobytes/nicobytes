@@ -867,6 +867,91 @@ body,
   color: var(--muted);
 }
 
+/* ---------- Parlana (company brand, not the Google palette) ---------- */
+.slidev-layout.g-parlana {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  align-items: center;
+  gap: 72px;
+  padding: 0 var(--pad-x);
+  background: #f6f4ef !important;
+  color: #2c2c2a;
+  font-family: 'Figtree', system-ui, sans-serif;
+}
+.g-parlana-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #155b3f;
+  font: 600 44px 'Fraunces', serif;
+}
+.g-parlana-brand img {
+  width: 58px;
+  height: 56px;
+}
+.g-parlana h1 {
+  margin: 36px 0 22px;
+  font: 600 56px/1.1 'Fraunces', serif;
+}
+.g-parlana h1 em {
+  display: block;
+  color: #155b3f;
+}
+.slidev-layout.g-parlana h1 + p {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.45;
+  opacity: 1;
+  color: #5f5e58;
+}
+.g-parlana ul {
+  display: flex;
+  gap: 12px;
+  margin: 30px 0;
+  padding: 0;
+  list-style: none;
+}
+.g-parlana li {
+  margin: 0;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: #e7f0eb;
+  color: #0f422e;
+  font-size: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.g-parlana a {
+  border: 0;
+  color: #155b3f;
+  text-decoration: none;
+}
+.g-parlana-copy > a {
+  font-size: 28px;
+  font-weight: 700;
+}
+.g-parlana-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 24px 24px 28px;
+  border-radius: 28px;
+  background: #fff;
+}
+.g-parlana-qr img {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.g-parlana-qr b {
+  color: #2c2c2a;
+  font-size: 24px;
+}
+.g-parlana-qr span {
+  font-size: 22px;
+  font-weight: 600;
+}
+
 /* ---------- Full-bleed photo ---------- */
 .g-photo img {
   position: absolute;
