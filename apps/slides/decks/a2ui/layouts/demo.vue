@@ -5,7 +5,7 @@ defineProps<{ kicker?: string; url?: string; label?: string; color?: 'blue' | 'g
 
 <template>
   <div class="slidev-layout g-demo" :class="`is-${color ?? 'blue'}`">
-    <div class="g-demo-tag"><carbon-play-filled-alt /> Live demo</div>
+    <div class="g-demo-tag"><carbon-play-filled-alt /> Demo en vivo</div>
     <div class="g-demo-body"><slot /></div>
     <a v-if="url" class="g-demo-url" :href="`https://${url}`" target="_blank">{{ label ?? url }}</a>
     <div class="g-dots" aria-hidden="true"><i /><i /><i /><i /></div>
