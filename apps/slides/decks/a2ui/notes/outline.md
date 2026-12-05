@@ -1,8 +1,8 @@
 # A2UI — speaker outline
 
-Not published. 37 slides. About 35 minutes if each spectrum pause is one prompt. Four pauses: the controlled chart, the flight playground, the open sandbox, then the Angular app.
+Not published. 44 slides, in Spanish. About 35 minutes if each spectrum pause is one prompt. Four pauses: the controlled chart, the flight playground, the open sandbox, then the streaming Theater.
 
-The room does not read code. Diagrams and the flight surface carry the protocol. API names stay in the speaker notes of the ADK and Angular slides, for questions.
+Apart from the Angular install command, the room does not read code. Diagrams and the flight surface carry the protocol. API names stay in the speaker notes of the ADK and Angular slides, for questions.
 
 ## Flow
 
@@ -10,23 +10,27 @@ The room does not read code. Diagrams and the flight surface carry the protocol.
 |---|------|--------|-------------|
 | 1 | Opening | 1–3 | The agent can design the screen, not only answer |
 | 2 | Text falls short | 4–9 | A paragraph is not an interface. Thesys shots, then a real CopilotKit card |
-| 3 | Where A2UI sits | 10–17 | Three pillars, then one example each. Controlled diagram 12, controlled pause 13, animation 14, flight playground 15, open pause 16. What you keep is 17 |
-| 4 | Protocol | 18–25 | The a2ui.org diagram, then the flight surface, then the messages |
-| 5 | Google ADK | 26–29 | ADK calls the tool and the model. The SDK checks the output |
-| 6 | Angular | 30–34 | Surface, the component gallery, three wires. **App demo is 34** |
-| 7 | Close | 35–37 | Takeaways, resources |
+| 3 | Where A2UI sits | 10–23 | Three pillars (11), then each one as title, demos, full-bleed photo. Controlled 12–15, declarative 16–19, open 20–22. What you keep is 23 |
+| 4 | Protocol | 24–32 | The a2ui.org diagram, then the flight surface, then the messages. **Streaming pause is 32** |
+| 5 | Google ADK | 33–36 | ADK calls the tool and the model. The SDK checks the output |
+| 6 | Angular | 37–41 | Native renderers and the Angular install (38), surface, the component gallery, three wires |
+| 7 | Close | 42–44 | Takeaways, resources |
 
-The two dark slides (ad spend, Paris) are Thesys, thesys.dev. They are the picture of the problem, not the protocol. Say that, then leave them. The three photos on the spectrum slide are the coloring book, the brick build, and the loft.
+The two dark slides (ad spend, Paris) are Thesys, thesys.dev. They are the picture of the problem, not the protocol. Say that, then leave them. The three photos on the spectrum slide are the coloring book, the brick build, and the loft. They are free Unsplash License photos, saved at 2560×1440 in `public/pillars/`:
+
+- Controlled: https://unsplash.com/photos/sJuDgtkUyYs
+- Declarative: https://unsplash.com/photos/Z9AU36chmQI
+- Open: https://unsplash.com/photos/xRYWxfiQ0ag
 
 ## Pauses
 
-Three spectrum pauses, in the photo order, then the Angular app later. None of them iframe. Switch windows. Have the tabs open before you start.
+Three spectrum pauses, in the photo order, then the streaming Theater. None of them iframe. Switch windows. Have the tabs open before you start.
 
-### Controlled (slides 12 and 13)
+### Controlled (slides 13 and 14)
 
-Slide 12 is the diagram: the app already owns WeatherCard, the agent only calls get_weather. Don't read the code. Point at the card, then at the tool.
+Slide 13 is the diagram: the app already owns WeatherCard, the agent only calls get_weather. Don't read the code. Point at the card, then at the tool.
 
-Slide 13 is the window switch.
+Slide 14 is the window switch.
 
 1. Tab already open: https://showcase-built-in-agent-production.up.railway.app/demos/gen-ui-tool-based
 2. CopilotKit built-in agent. No API key. The pill on the slide says Controlled. The host is too long to print.
@@ -34,17 +38,17 @@ Slide 13 is the window switch.
 4. Point at the chart. The app shipped only a bar chart and a pie chart. The agent filled the data. It cannot invent a third component.
 5. One chart is enough. This is not the Angular app.
 
-### Declarative (slides 14 and 15)
+### Declarative (slides 17 and 18)
 
-The homepage animation on slide 14 plays inside the deck. Slide 15 is a window switch to the playground, because a2ui.open.bot sends `X-Frame-Options: DENY`.
+The homepage animation on slide 17 plays inside the deck. Slide 18 is a window switch to the playground, because a2ui.open.bot sends `X-Frame-Options: DENY`.
 
 1. Tab already open: https://a2ui.open.bot/ (docs link: go.copilotkit.ai/a2ui-playground). No API key.
 2. Paste: Berlin to San Francisco today, and two tickets back on Oct 19.
 3. Let the surface stream. Point at one real control.
 4. Say it is CopilotKit's hosted Gemini, not the Angular app. Compare it with the pie chart: there the agent could only fill a shipped chart. Here it assembles a surface from the catalog.
-5. If the network fails, skip it. Slide 14 already made the point.
+5. If the network fails, skip it. Slide 17 already made the point.
 
-### Open (slide 16)
+### Open (slide 21)
 
 1. Tab already open: https://showcase-built-in-agent-production.up.railway.app/demos/open-gen-ui
 2. Same built-in agent. No API key. The pill says Open.
@@ -53,18 +57,14 @@ The homepage animation on slide 14 plays inside the deck. Slide 15 is a window s
 5. If it is slow, one suggestion is enough. Quicksort visualization is the backup.
 6. The Thesys shots were the picture of the problem. This is the open pillar. It is not A2UI.
 
+### Streaming (slide 32)
+
+1. Tab already open: https://a2ui-composer.ag-ui.com/theater?scenario=restaurant-finder&step=20
+2. A recorded JSONL playback, 40 steps. Messages on the left, React renderer on the right.
+3. Press play from step 20, or rewind first for the whole story: createSurface, updateComponents, updateDataModel.
+4. It shows v0.9 messages. The slides describe v1.0.
+
 Thesys stays the two dark shots. It is not a pause. The Composer gallery is the full-bleed slide in the Angular section, not another window switch. Do not open the Hashbrown demo.
-
-## Demo (slide 34)
-
-The app lives outside this repo.
-
-1. Ask: Berlin to San Francisco today, two tickets back on Oct 19.
-2. The surface streams in: two flight cards and Confirm.
-3. Tap +. The count changes locally. Nothing is sent.
-4. Confirm. The agent receives `confirm_booking` with the current counts.
-
-Fallback: a screenshot, if the model or the network misbehaves.
 
 ## Facts to keep straight on stage
 
