@@ -63,5 +63,5 @@ La timeline sale de los `deck.json`, ordenados por fecha descendente. Copy en es
 ## Idioma
 
 - UI de la home: **español**.
-- Cada deck usa el idioma de su charla: `postgres-is-all-you-need` está en español y `gemma-4-in-the-browser` en inglés (con su propio tema, estilo Google).
+- Cada deck usa el idioma de su charla: `postgres-is-all-you-need` está en español, `gemma-4-in-the-browser` en inglés (tema Google) y `phi-in-the-browser` en inglés (homenaje a Fluent 2, sin logo ni afiliación con Microsoft).
 - Código, nombres de archivos y commits: **inglés**.

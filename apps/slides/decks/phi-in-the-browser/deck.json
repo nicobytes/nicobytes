@@ -1,0 +1,6 @@
+{
+  "title": "Phi in the Browser",
+  "description": "Running Phi-4-mini on-device with ONNX Runtime, Transformers.js and Angular.",
+  "date": "2026-12-09",
+  "tags": ["phi", "onnx", "transformers.js", "angular"]
+}
